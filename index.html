@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>星绘补给站｜NovelAI 兑换与接入教程</title>
-  <meta name="description" content="星绘补给站 NovelAI 密钥兑换、套餐权益说明、V5 Medium 节约模式半价体力与28步折算说明、Vibe模型支持说明，以及网页直连、Aaalice、Langbai、SillyTavern酒馆插件接入教程。" />
+  <meta name="description" content="星绘补给站 NovelAI 密钥兑换、套餐权益说明、V5 Medium 节约模式半价体力与28步折算说明、Vibe模型支持说明，以及网页直连、Aaalice、Auto-NovelAI-Refactor、SillyTavern酒馆插件接入教程。" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>" />
   <style>
     /* Default: Light Theme (清爽亮色) */
@@ -2081,7 +2081,7 @@
       <li><a href="#sec-3" class="toc-link" data-target="sec-3">3. Aaalice 客户端</a></li>
 
       <!-- Chapter 4 -->
-      <li><a href="#sec-4" class="toc-link" data-target="sec-4">4. Langbai 客户端</a></li>
+      <li><a href="#sec-4" class="toc-link" data-target="sec-4">4. Auto-NovelAI-Refactor</a></li>
 
       <!-- Chapter 5: Merged SillyTavern with expandable sub-headings (Collapsed by default) -->
       <li class="toc-group collapsed" data-group="sec-5">
@@ -2165,7 +2165,7 @@
             <div class="easy-step-links">
               <a href="#sec-2" class="copy-btn">🌐 2. 网页直连 (最推荐)</a>
               <a href="#sec-3" class="copy-btn">💻 3. Aaalice</a>
-              <a href="#sec-4" class="copy-btn">🖥️ 4. Langbai</a>
+              <a href="#sec-4" class="copy-btn">🧰 4. ANR 批量工作台</a>
               <a href="#sec-5" class="copy-btn">🍺 5. 酒馆配图</a>
             </div>
           </div>
@@ -2369,7 +2369,7 @@
           <button type="button" class="filter-tab active" data-filter="all">📖 显示全部 (2~6节)</button>
           <button type="button" class="filter-tab" data-filter="sec-2">🌐 2. 网页直接使用 (最推荐)</button>
           <button type="button" class="filter-tab" data-filter="sec-3">💻 3. Aaalice 客户端</button>
-          <button type="button" class="filter-tab" data-filter="sec-4">🖥️ 4. Langbai 客户端</button>
+          <button type="button" class="filter-tab" data-filter="sec-4">🧰 4. Auto-NovelAI-Refactor</button>
           <button type="button" class="filter-tab" data-filter="sec-5">🍺 5. 酒馆 SillyTavern 配图</button>
           <button type="button" class="filter-tab" data-filter="sec-6">🔌 6. 其他第三方工具</button>
         </div>
@@ -2478,57 +2478,53 @@
       </article>
 
       <!-- =========================================================
-           SECTION 4: Langbai NovelAI Studio (必要步骤直接展示)
+           SECTION 4: Auto-NovelAI-Refactor (ANR 本地批量工作台)
            ========================================================= -->
       <article class="section-card tool-section" id="sec-4">
         <div class="section-header">
-          <h2 class="section-title"><span class="section-num">4</span> Langbai NovelAI Studio</h2>
-          <a href="https://github.com/2786886095/novelai-image-desktop/releases/latest" target="_blank" rel="noopener" class="btn">⬇️ 下载客户端</a>
+          <h2 class="section-title"><span class="section-num">4</span> Auto-NovelAI-Refactor（ANR 批量工作台）</h2>
+          <a href="https://github.com/zhulinyv/Auto-NovelAI-Refactor" target="_blank" rel="noopener" class="btn">⬇️ 访问 GitHub 仓库</a>
         </div>
 
-        <p>前往 <a href="https://github.com/2786886095/novelai-image-desktop/releases/latest" target="_blank" rel="noopener">GitHub Releases 下载客户端</a>，按你的设备系统选择对应安装包。</p>
+        <p>适合需要<strong>批量跑图、通配符抽卡、角色分区、导演工具与本地图库筛选</strong>的进阶用户（开源本地 WebUI，无需显卡）。前往 <a href="https://github.com/zhulinyv/Auto-NovelAI-Refactor" target="_blank" rel="noopener">GitHub 仓库</a> 下载源码（需提前安装 Python 3.10+）。</p>
 
-        <ol class="steps-list" style="margin-bottom:0;">
-          <li>打开软件，进入 <strong>设置 → API 配置</strong>。</li>
+        <ol class="steps-list">
           <li>
-            按下表设置接口、开关与 Token：
+            克隆或下载解压仓库，Windows 用户直接双击目录中的 <code>run.bat</code> 自动安装依赖并启动，浏览器会自动打开 <code>http://127.0.0.1:11451</code>（macOS / Linux 执行 <code>pip install -r requirements.txt</code> 后运行 <code>python -X utf8 main.py</code>）。
+          </li>
+          <li>在网页左侧进入 <strong>⚙️ 配置设置</strong>，按下表填写密钥与服务地址：
             <div class="table-wrap">
               <table class="table-config">
                 <thead>
                   <tr>
-                    <th>字段 / 开关</th>
-                    <th>设置内容</th>
-                    <th>操作 / 状态</th>
+                    <th>字段</th>
+                    <th>填写内容</th>
+                    <th>一键复制</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>图片接口（NovelAI 官方 / 兼容中转）</strong></td>
+                    <td><strong>🔑 Token (每行一个)</strong></td>
+                    <td>兑换页获得的 <code>skr_</code> 密钥（切勿加 <code>Bearer </code> 前缀）</td>
+                    <td><span class="badge badge-amber">粘贴 skr_ 密钥</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>🛰️ 服务地址</strong></td>
                     <td><code>https://relay.tenshimomone.com/</code></td>
                     <td><button type="button" class="copy-btn" data-copy="https://relay.tenshimomone.com/">📋 复制地址</button></td>
-                  </tr>
-                  <tr>
-                    <td><strong>允许使用非官方接口</strong></td>
-                    <td><strong>开启</strong></td>
-                    <td><span class="badge badge-green">✅ 必须开启</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong>中转鉴权失败后改用官方重试</strong></td>
-                    <td><strong>关闭</strong></td>
-                    <td><span class="badge badge-red">❌ 必须关闭</span></td>
-                  </tr>
-                  <tr>
-                    <td><strong>API Token</strong></td>
-                    <td>兑换页获得的 <code>skr_</code> 密钥</td>
-                    <td><span class="badge badge-amber">粘贴 skr_ 密钥</span></td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </li>
-          <li>点击 <strong>验证并保存 Token</strong>（部分版本显示“验证 Token”）。</li>
-          <li>打开 <strong>生成 → 文生图</strong>，选择对应模型（V4.5 月卡用户请选 V4.5），填写提示词后生成。</li>
+          <li>点击右上角 <strong>💾 保存</strong>（服务地址与 Token 均会<strong>立即生效，无需重启</strong>）。</li>
+          <li>回到生图界面，选择对应模型（支持 <strong>V5 Full</strong>、<strong>V5 Full Medium 节约模式</strong>、<strong>V4.5</strong> 等；<strong>V4.5 月卡用户请选 V4.5</strong>），确认尺寸 ≤ 1024×1024、步数 ≤ 28 后即可开始生成。</li>
         </ol>
+
+        <div class="callout" style="margin-bottom:0;">
+          <div class="callout-title">💡 使用小贴士</div>
+          <p>支持流式预览与多任务排队；如使用旧版 V3 模型，请勿勾选 <code>SMEA DYN</code>（V4.5 / V5 无此项，可直接正常使用）。如果只是日常轻度画图，推荐直接使用第 2 节星绘网页或第 3 节 Aaalice 客户端。</p>
+        </div>
       </article>
 
       <!-- =========================================================
