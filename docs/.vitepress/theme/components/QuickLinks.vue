@@ -35,6 +35,7 @@ async function copy(text: string) {
             <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-primary">🔑 立即去兑换页换密钥 ↗</a>
             <a href="/guide/redeem" class="sk-pill">📋 套餐权益与兑换说明</a>
             <a href="/errors/" class="sk-pill">🔧 遇到报错点这里</a>
+            <a href="/contact" class="sk-pill">💬 联系我们 / 找回密钥</a>
           </div>
         </div>
 

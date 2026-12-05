@@ -24,6 +24,7 @@ export default defineConfig({
       { text: '功能与计费', link: '/features/', activeMatch: '^/features/' },
       { text: '报错排障', link: '/errors/', activeMatch: '^/errors/' },
       { text: '接口文档', link: '/api/', activeMatch: '^/api/' },
+      { text: '联系我们', link: '/contact', activeMatch: '^/contact' },
       {
         text: '快捷入口',
         items: [
@@ -38,7 +39,8 @@ export default defineConfig({
           text: '快速开始与套餐',
           items: [
             { text: '兑换密钥与套餐权益', link: '/guide/redeem' },
-            { text: '新手常见问答与售后', link: '/guide/faq' },
+            { text: '新手常见问答', link: '/guide/faq' },
+            { text: '联系我们与售后', link: '/contact' },
           ],
         },
         {
@@ -91,7 +93,17 @@ export default defineConfig({
           text: '报错排障中心',
           items: [
             { text: '报错分类与快速自查', link: '/errors/' },
-            { text: '联系客服与找回密钥', link: '/guide/faq#contact' },
+            { text: '联系我们与找回密钥', link: '/contact' },
+          ],
+        },
+      ],
+      '/contact': [
+        {
+          text: '售后与支持',
+          items: [
+            { text: '联系我们', link: '/contact' },
+            { text: '新手常见问答', link: '/guide/faq' },
+            { text: '报错排障中心', link: '/errors/' },
           ],
         },
       ],
