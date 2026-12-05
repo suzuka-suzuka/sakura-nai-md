@@ -3,20 +3,20 @@ layout: home
 title: 首页
 hero:
   name: 星绘补给站
-  text: NovelAI 绘图与小说文档中心
-  tagline: 密钥兑换、网页/客户端/酒馆配图与小说接入、官网功能与点数精算、分类报错排障及完整 API 接口文档。
+  text: 拿到 CDK- 兑换码后，2 步即可开用
+  tagline: 第一步先到兑换页将 CDK- 兑换码换成 skr_ 密钥（务必保存），第二步直接打开网页画图，或按需接入客户端、酒馆与小说接口。
   actions:
     - theme: brand
-      text: 🔑 兑换密钥与套餐说明
+      text: 🔑 第一步：去兑换页换 skr_ 密钥
+      link: https://redeem.tenshimomone.com/
+    - theme: alt
+      text: 🎨 第二步：网页直接画图
+      link: https://nai.tenshimomone.com/
+    - theme: alt
+      text: 📋 套餐权益与兑换说明
       link: /guide/redeem
     - theme: alt
-      text: 🎨 绘图接入教程
-      link: /drawing/
-    - theme: alt
-      text: 📖 小说接入教程
-      link: /novel/
-    - theme: alt
-      text: 🔧 报错排障中心
+      text: 🔧 遇到报错点这里
       link: /errors/
 features:
   - icon: 🎨
@@ -50,5 +50,3 @@ features:
     link: /guide/faq
     linkText: 查看常见问题
 ---
-
-<QuickLinks />

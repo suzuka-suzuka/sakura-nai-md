@@ -14,6 +14,7 @@ export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
+      'home-hero-after': () => h(QuickLinks),
       'layout-bottom': () => h(ImageLightbox),
     })
   },

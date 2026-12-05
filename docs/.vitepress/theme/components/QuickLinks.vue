@@ -18,31 +18,31 @@ async function copy(text: string) {
   <div class="sk-home-section">
     <div class="sk-onboard-banner">
       <div class="sk-onboard-head">
-        <span class="sk-onboard-title">⚡ 新手 2 步上手（无需通读全站，按需直达对应专区）</span>
-        <span class="sk-badge sk-badge-green">原版 V5 / V4.5 绘图 · 独立小说月卡 · 官网同价点数</span>
+        <span class="sk-onboard-title">⚡ 刚买到 <code>CDK-</code> 兑换码？照着这 2 步 1 分钟开用：</span>
+        <span class="sk-badge sk-badge-red">重要：CDK- 不能直接填进软件，必须先兑换成 skr_ 密钥！</span>
       </div>
       <div class="sk-onboard-steps">
-        <div class="sk-step-card">
-          <div class="sk-step-kicker">第一步（必做）· 兑换密钥</div>
+        <div class="sk-step-card sk-step-primary">
+          <div class="sk-step-kicker">第一步（所有人必做）· 把 CDK- 兑换码换成 skr_ 密钥</div>
           <p>
-            前往 <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener">密钥兑换页 ↗</a>，粘贴买到的
-            <code>CDK-</code> 兑换码，当场复制保存生成的 <code>skr_</code> 开头密钥。
+            点下方按钮打开 <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener">密钥兑换页 ↗</a>，粘贴买到的
+            <code>CDK-</code> 兑换码并点击「兑换」，<strong>当场复制保存生成的 <code>skr_</code> 开头密钥</strong>（关闭页面后无法再次查看）。
           </p>
           <div class="sk-step-actions">
-            <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-primary">🔑 去兑换页换密钥 ↗</a>
-            <a href="/guide/redeem" class="sk-pill">📋 查看套餐与权益</a>
+            <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-primary">🔑 立即去兑换页换密钥 ↗</a>
+            <a href="/guide/redeem" class="sk-pill">📋 套餐权益 &amp; 详细兑换说明</a>
           </div>
         </div>
         <div class="sk-step-card">
-          <div class="sk-step-kicker">第二步（按需选择）· 接入使用</div>
+          <div class="sk-step-kicker">第二步（按需选择）· 拿到 skr_ 密钥后直接接入</div>
           <p>
-            <strong>绘图用户</strong>推荐直接打开星绘网页或按客户端教程配置；<strong>小说用户</strong>直接前往小说专区（绘图与小说密钥独立，不可混用）。
+            <strong>最省心画图：</strong>直接打开星绘网页粘贴 <code>skr_</code> 密钥即可开画！用客户端、酒馆配图或小说月卡请直接点对应入口（绘图与小说密钥不可混用）。
           </p>
           <div class="sk-step-actions">
-            <a href="/drawing/web" class="sk-pill">🌐 网页画图</a>
+            <a href="https://nai.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-green">🎨 打开网页直接画图 ↗</a>
+            <a href="/drawing/web" class="sk-pill">🌐 网页教程</a>
             <a href="/drawing/sillytavern" class="sk-pill">🍺 酒馆配图</a>
             <a href="/novel/" class="sk-pill">📖 小说接入</a>
-            <a href="/errors/" class="sk-pill">🔧 报错自查</a>
           </div>
         </div>
       </div>
@@ -76,7 +76,7 @@ async function copy(text: string) {
       <div class="sk-quick-card">
         <div class="sk-quick-top">
           <span>③ 接口地址 (Base URL)</span>
-          <span class="sk-badge sk-badge-amber">绘图/小说客户端</span>
+          <span class="sk-badge sk-badge-amber">客户端/酒馆必填</span>
         </div>
         <div class="sk-quick-val">https://relay.tenshimomone.com/</div>
         <div class="sk-quick-btns">
@@ -94,17 +94,33 @@ async function copy(text: string) {
         <div class="sk-quick-note">绘图密钥与小说密钥分别鉴权，不可互用；请勿手动加 <code>Bearer </code> 前缀。</div>
       </div>
     </div>
+
+    <div class="sk-section-divider">
+      <span>📚 完整文档专区（按需查阅）</span>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.sk-home-section {
+  max-width: 1152px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+}
+
+@media (max-width: 640px) {
+  .sk-home-section {
+    padding: 0 16px;
+  }
+}
+
 .sk-onboard-banner {
   background: var(--sakura-surface);
-  border: 1px solid var(--sakura-border);
+  border: 1.5px solid var(--sakura-border-strong);
   border-radius: 16px;
-  padding: 20px;
+  padding: 18px 20px;
   box-shadow: var(--sakura-shadow);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .sk-onboard-head {
@@ -113,7 +129,7 @@ async function copy(text: string) {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .sk-onboard-title {
@@ -145,17 +161,22 @@ async function copy(text: string) {
   gap: 10px;
 }
 
+.sk-step-primary {
+  border: 1.5px solid var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
 .sk-step-kicker {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 800;
   color: var(--vp-c-brand-1);
 }
 
 .sk-step-card p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--vp-c-text-2);
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: var(--vp-c-text-1);
 }
 
 .sk-step-card a {
@@ -172,7 +193,7 @@ async function copy(text: string) {
 .sk-quick-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
 }
 
 @media (max-width: 1024px) {
@@ -191,12 +212,12 @@ async function copy(text: string) {
   background: var(--sakura-surface);
   border: 1px solid var(--sakura-border);
   border-radius: 14px;
-  padding: 14px 16px;
+  padding: 13px 15px;
   box-shadow: var(--sakura-shadow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .sk-quick-top {
@@ -211,14 +232,14 @@ async function copy(text: string) {
 
 .sk-quick-val {
   font-family: var(--vp-font-family-mono);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 700;
   color: var(--vp-c-text-1);
   word-break: break-all;
 }
 
 .sk-quick-note {
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   line-height: 1.5;
   color: var(--vp-c-text-3);
 }
@@ -238,7 +259,7 @@ async function copy(text: string) {
   font-size: 0.8rem;
   font-weight: 700;
   border: 1px solid var(--sakura-border-strong);
-  background: var(--vp-c-brand-soft);
+  background: var(--sakura-surface);
   color: var(--vp-c-brand-1);
   cursor: pointer;
   text-decoration: none !important;
@@ -262,5 +283,33 @@ async function copy(text: string) {
 
 .dark .sk-pill-primary {
   color: #1f141c !important;
+}
+
+.sk-pill-green {
+  background: var(--sakura-green);
+  color: #ffffff !important;
+  border-color: transparent;
+}
+
+.dark .sk-pill-green {
+  color: #10241b !important;
+}
+
+.sk-section-divider {
+  margin-top: 26px;
+  margin-bottom: 4px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--vp-c-text-2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sk-section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sakura-border);
 }
 </style>

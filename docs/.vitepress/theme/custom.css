@@ -68,9 +68,49 @@
   --sakura-red-bg: rgba(251, 113, 133, 0.15);
 }
 
-/* Home Hero Refinement */
+/* Home Hero Refinement: keep onboarding cards visible above the fold */
+.VPHero {
+  padding-top: calc(var(--vp-nav-height) + 28px) !important;
+  padding-bottom: 24px !important;
+}
+
+@media (min-width: 960px) {
+  .VPHero {
+    padding-top: calc(var(--vp-nav-height) + 36px) !important;
+    padding-bottom: 28px !important;
+  }
+}
+
 .VPHero .name {
   font-weight: 800;
+  font-size: 2.4rem !important;
+  line-height: 1.18 !important;
+}
+
+.VPHero .text {
+  font-size: 1.85rem !important;
+  line-height: 1.28 !important;
+  max-width: 780px !important;
+}
+
+.VPHero .tagline {
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  padding-top: 8px !important;
+  max-width: 760px !important;
+}
+
+.VPHero .actions {
+  padding-top: 18px !important;
+}
+
+@media (max-width: 640px) {
+  .VPHero .name {
+    font-size: 1.85rem !important;
+  }
+  .VPHero .text {
+    font-size: 1.35rem !important;
+  }
 }
 
 .VPFeature {
@@ -194,19 +234,6 @@ body.sk-hide-images .vp-doc img.sk-zoomable {
 @media (max-width: 720px) {
   .sk-figure-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-/* Home Container Cards */
-.sk-home-section {
-  max-width: 1152px;
-  margin: 24px auto 0;
-  padding: 0 24px;
-}
-
-@media (max-width: 640px) {
-  .sk-home-section {
-    padding: 0 16px;
   }
 }
 
