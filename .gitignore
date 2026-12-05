@@ -1,3 +1,7 @@
-*.md
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
 promo-video/
-
+星绘补给站_NovelAI共享站使用教程.md
+.DS_Store
+Thumbs.db

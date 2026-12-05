@@ -1,0 +1,610 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+type CategoryKey = 'all' | 'auth' | 'quota' | 'params' | 'rate' | 'network'
+
+interface ErrorItem {
+  id: string
+  category: Exclude<CategoryKey, 'all'>
+  categoryLabel: string
+  status: string
+  title: string
+  samples: string[]
+  chargeNote: string
+  causes: string[]
+  fixes: string[]
+}
+
+const query = ref('')
+const activeCat = ref<CategoryKey>('all')
+
+const categories: { key: CategoryKey; label: string }[] = [
+  { key: 'all', label: '全部报错' },
+  { key: 'auth', label: '🔑 鉴权与密钥' },
+  { key: 'quota', label: '💰 额度与体力' },
+  { key: 'params', label: '⚙️ 参数与功能限制' },
+  { key: 'rate', label: '🚦 限流与取消' },
+  { key: 'network', label: '🌐 网络与服务异常' },
+]
+
+const errors: ErrorItem[] = [
+  {
+    id: 'auth-401',
+    category: 'auth',
+    categoryLabel: '鉴权与密钥',
+    status: 'HTTP 401',
+    title: '密钥无效 / 未填写 / 格式错误',
+    samples: ['401 Unauthorized', '鉴权失败', '无效的密钥'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '没有先去兑换页兑换，直接把购买得到的 CDK- 兑换码填进了客户端。',
+      '在客户端输入框里手动多加了 Bearer 前缀或前后多复制了空格、换行符。',
+      '密钥已被删除，或停用/过期满 30 天被自动清理。',
+    ],
+    fixes: [
+      '先打开密钥兑换页（https://redeem.tenshimomone.com/）将 CDK- 兑换为 skr_ 开头密钥。',
+      '客户端输入框只粘贴 skr_ 开头的完整密钥本身，不要加 Bearer。',
+      '忘记保存密钥时，请把 CDK- 兑换码私信下单平台客服找回。',
+    ],
+  },
+  {
+    id: 'auth-403-expired',
+    category: 'auth',
+    categoryLabel: '鉴权与密钥',
+    status: 'HTTP 403',
+    title: '密钥已过期（KEY_EXPIRED）或已停用',
+    samples: ['KEY_EXPIRED', '密钥已过期', '密钥已停用'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '套餐有效天数已到期（有效天数自兑换成功那一刻起算）。',
+      '该密钥当前处于停用状态。',
+    ],
+    fixes: [
+      '前往淘宝或闲鱼「星绘补给站」购买新兑换码，在兑换页兑出新的 skr_ 密钥替换即可。',
+      '若确认未到期却提示停用，请携 CDK- 兑换码私信客服核查。',
+    ],
+  },
+  {
+    id: 'auth-403-purpose',
+    category: 'auth',
+    categoryLabel: '鉴权与密钥',
+    status: 'HTTP 403',
+    title: '绘图密钥与小说密钥混用',
+    samples: ['此接口需要小说专用密钥', '此接口需要绘图密钥', '酒馆聊天报模型错误'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '把绘图 skr_ 密钥填进了酒馆的主聊天模型或小说接口（/v1/*、/ai/generate）。',
+      '把小说月卡 skr_ 密钥填进了画图网页或绘图客户端。',
+    ],
+    fixes: [
+      '绘图密钥与小说密钥独立鉴权，不能互用。',
+      '酒馆配图时：绘图 skr_ 密钥只填在「画图插件」的 NovelAI 渠道；主聊天模型仍用你自己的聊天 LLM 或小说月卡专用密钥。',
+    ],
+  },
+  {
+    id: 'auth-403-cors',
+    category: 'auth',
+    categoryLabel: '鉴权与密钥',
+    status: 'HTTP 403 / 405',
+    title: '网站来源未授权（CORS）或请求方法错误',
+    samples: ['该网站未获准连接中转', '请求方法不支持', 'CORS policy blocked'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '从未经允许的第三方网页直接发起浏览器跨域请求。',
+      '接口 HTTP 方法填错（如将 POST 生成接口误用 GET 调用，或接口路径拼错）。',
+    ],
+    fixes: [
+      '网页端推荐使用官方配套的星绘画图网页（https://nai.tenshimomone.com/）。',
+      '核对客户端 Base URL 是否填为 https://relay.tenshimomone.com/（小说 OpenAI 兼容端填 /v1）。',
+    ],
+  },
+  {
+    id: 'quota-402-v45',
+    category: 'quota',
+    categoryLabel: '额度与体力',
+    status: 'HTTP 402',
+    title: '当前密钥不含 V5 免费体力',
+    samples: ['Anlas 不足：当前密钥不含 V5 免费体力'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '购买的是「月卡：V4.5无限小图（无V5体力）」，但在网页或客户端里选了 V5 / V5 Medium 模型。',
+    ],
+    fixes: [
+      '在模型下拉框中将模型切换为 V4.5（nai-diffusion-4-5-full 或 nai-diffusion-4-5-curated）。',
+      '如需体验或长期使用 V5 模型，可选购含 V5 体力的 Opus 套餐。',
+    ],
+  },
+  {
+    id: 'quota-402-stamina',
+    category: 'quota',
+    categoryLabel: '额度与体力',
+    status: 'HTTP 402',
+    title: 'V5 免费体力已用完且无可用点数',
+    samples: ['Anlas 不足：V5 免费体力已用完（每日自动恢复）', 'V5 免费体力不足'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '当前周期的 V5 体力已消耗完毕，且账户内没有剩余点数可继续按点生成 V5。',
+      '或者同时并发提交了多张 V5 请求，剩余体力已被前一条占用。',
+    ],
+    fixes: [
+      '立即把模型切换为 V4.5 小图，即可继续 0 点数无限生成！',
+      '等待到达下一个 24 小时恢复周期自动补回体力（按开卡时刻每满 24h 恢复）。',
+      '日常抽卡建议切到 V5 Medium 节约模式（每张仅扣 0.5 张体力，可用张数翻倍）。',
+    ],
+  },
+  {
+    id: 'quota-402-extra',
+    category: 'quota',
+    categoryLabel: '额度与体力',
+    status: 'HTTP 402',
+    title: '参数超小图规格或开启了收费附加项，点数不足',
+    samples: ['Anlas 不足：本次参数超出免费规格或包含附加项', 'Anlas 不足：本次需要 XX Anlas'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '分辨率超过 1,048,576 像素（例如 1024×1536），或步数 > 28 步，或单次张数 > 1。',
+      '开启了需要额外扣点的功能：精准参考（每张参考 +5 点）、Vibe 首次编码（+2 点）或超过 4 张 Vibe、V5 Max 增强、去除背景、超 640×640 独立放大。',
+      '使用的是纯点数包（100 点 / 2k 点）且余额已不足本次消耗。',
+    ],
+    fixes: [
+      '无点版月卡用户：将尺寸调回 832×1216 或 1024×1024、步数 ≤ 28、单次 1 张，并关闭精准参考/超额 Vibe/V5 Max 增强。',
+      '可用本站「交互式精算器」检查具体是哪一项产生了点数消耗。',
+    ],
+  },
+  {
+    id: 'quota-503-stamina',
+    category: 'quota',
+    categoryLabel: '额度与体力',
+    status: 'HTTP 503',
+    title: 'V5 体力通道暂时繁忙（UPSTREAM_STAMINA_UNAVAILABLE）',
+    samples: ['UPSTREAM_STAMINA_UNAVAILABLE', '上游暂时无法承接本次请求，请稍后重试'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '高峰期 V5 免费体力通道暂时满载，系统为了保护你的余额，不会擅自改成扣你点数。',
+    ],
+    fixes: [
+      '稍等片刻后重试，本次失败完全不扣点数与体力。',
+      '若急需出图，可先切换为 V4.5 模型继续免费画小图。',
+    ],
+  },
+  {
+    id: 'params-400-size',
+    category: 'params',
+    categoryLabel: '参数与功能限制',
+    status: 'HTTP 400',
+    title: '分辨率、步数、张数或单张点数超限',
+    samples: ['生成尺寸必须为 64 的倍数且不超过 2048', '图片不能超过 3,145,728 像素', '单张图片消耗不能超过 140 Anlas'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '宽高不是 64 的倍数，或单边超过 2048，或总面积超过 3,145,728 像素。',
+      '步数超过 50，或单次批量张数超过 8。',
+      '大图叠加高步数导致单张基础消耗超过官方 140 Anlas 上限。',
+    ],
+    fixes: [
+      '将宽高调整为 64 的倍数（推荐 832×1216 或 1024×1024），适当降低步数或分辨率。',
+    ],
+  },
+  {
+    id: 'params-400-ref',
+    category: 'params',
+    categoryLabel: '参数与功能限制',
+    status: 'HTTP 400',
+    title: '精准参考 / Vibe / 局部重绘 / 模型功能互斥',
+    samples: [
+      '当前模型不支持 Vibe 参考图（V5 模型暂不支持 Vibe）',
+      '当前模型不支持精准参考图（仅支持 V4.5 与 V5 模型）',
+      '角色参考图与 Vibe 不能同时使用',
+      '局部重绘模式不支持精准参考图 / Vibe 参考图',
+      '局部重绘必须使用对应的 inpainting 模型',
+      '原图与蒙版尺寸不一致',
+    ],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      'NovelAI 官方模型本身的功能限制：V5 暂不支持 Vibe；V4 早期模型不支持精准参考；精准参考与 Vibe 互斥；局部重绘不支持参考图且原图与黑白蒙版必须与请求尺寸完全一致。',
+    ],
+    fixes: [
+      '用 Vibe 时选 V4 / V4.5 模型并清空精准参考图。',
+      '用精准参考时选 V4.5 / V5 模型并清空 Vibe。',
+      '局部重绘请使用对应模型的 inpainting 版本，清空参考图，并确保原图与蒙版尺寸和画布一致。',
+    ],
+  },
+  {
+    id: 'params-400-unsupported',
+    category: 'params',
+    categoryLabel: '参数与功能限制',
+    status: 'HTTP 400',
+    title: '启用了不受支持的旧参数或错误字段',
+    samples: [
+      '生图参数不支持内嵌 upscale',
+      '暂不支持动态 SMEA 计价，请使用普通 SMEA',
+      'Max 增强仅支持 V5 图生图',
+      'Variety+ 参数无效或当前模型不支持',
+      '放大参数无效：仅支持使用 nai-diffusion-5-curated 模型放大图片',
+    ],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '在生图请求里勾选了内嵌放大（upscale），或 V3 模型开了 SMEA DYN，或 V5 模型带入了 Variety+ 参数。',
+      '非 V5 模型或非图生图模式开启了 upscaled_enhance。',
+    ],
+    fixes: [
+      '关闭生图参数里的内置 upscale，需要放大请使用独立的「放大（Upscale）」按钮或接口。',
+      '取消勾选 SMEA DYN（V4.5 / V5 不需要 SMEA）；V5 模型请关闭 Variety+。',
+    ],
+  },
+  {
+    id: 'params-415',
+    category: 'params',
+    categoryLabel: '参数与功能限制',
+    status: 'HTTP 415',
+    title: '请求内容格式不受支持（Content-Type 错误）',
+    samples: ['需要 JSON 或受支持的图片表单', '小说请求需要 JSON', 'HTTP 415'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '自定义脚本调用时未正确设置 Content-Type: application/json（或绘图 multipart/form-data）。',
+      '小说接口提交了非 JSON 正文。',
+    ],
+    fixes: [
+      '确认请求头包含 Content-Type: application/json（绘图客户端如 Aaalice 使用 multipart/form-data 已原生支持）。',
+    ],
+  },
+  {
+    id: 'params-409',
+    category: 'params',
+    categoryLabel: '参数与功能限制',
+    status: 'HTTP 409',
+    title: '重复提交了相同的幂等编号（Idempotency-Key）',
+    samples: ['该请求已受理，请勿重复提交', 'HTTP 409'],
+    chargeNote: '不重复扣费',
+    causes: [
+      '同一密钥在请求头中重复使用了之前提交过的 Idempotency-Key。',
+    ],
+    fixes: [
+      '这是防重复扣费保护机制：每次发起新的生成请求时，请生成新的随机 Idempotency-Key（或不传该请求头）。',
+    ],
+  },
+  {
+    id: 'rate-429',
+    category: 'rate',
+    categoryLabel: '限流与取消',
+    status: 'HTTP 429',
+    title: '请求过于频繁或触发限流',
+    samples: ['当前请求人数较多，上游触发限流，请稍后重试（未扣点数）', '当前小说请求较多，上游触发限流，请稍后重试', 'Concurrent generation is locked'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '高峰期并发请求过多，触发了频率限制。',
+      '短时间内连点生成或自动配图脚本并发过高。',
+    ],
+    fixes: [
+      '请按响应头 Retry-After 提示稍等 3～10 秒后再重试，本次完全未扣费。',
+      '批量脚本或酒馆自动配图建议适当加大请求间隔，避免并发堆叠。',
+    ],
+  },
+  {
+    id: 'rate-499',
+    category: 'rate',
+    categoryLabel: '限流与取消',
+    status: 'HTTP 499',
+    title: '客户端主动断开或请求超时取消',
+    samples: ['客户端断开连接，请求已取消', '排队请求已取消', 'AbortError'],
+    chargeNote: '排队期取消不扣费',
+    causes: [
+      '生图或小说请求还在排队等待时，你刷新了页面、点了停止按钮，或客户端设置了过短的超时时间。',
+    ],
+    fixes: [
+      '在排队等待阶段断开连接不会扣除任何点数或体力。',
+      '若请求已经进入实际生成阶段，计费仍以最终是否完整生成为准。建议在客户端把超时时间设在 60 秒以上。',
+    ],
+  },
+  {
+    id: 'net-502',
+    category: 'network',
+    categoryLabel: '网络与服务异常',
+    status: 'HTTP 502 / 500',
+    title: '生成中断、返回结果不完整或上游临时波动',
+    samples: ['上游未返回完整生成结果，任务失败，未扣点数', '生成失败，未扣点数', 'NovelAI 服务暂时异常'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      'NovelAI 官网服务临时波动，或生成流在传输中途断开导致缺图/截断。',
+    ],
+    fixes: [
+      '系统会自动校验结果完整性，缺图或中断均判定为失败且绝不扣除点数与体力。',
+      '直接重新点击生成即可；如持续出现请稍候几分钟再试。',
+    ],
+  },
+  {
+    id: 'net-503',
+    category: 'network',
+    categoryLabel: '网络与服务异常',
+    status: 'HTTP 503',
+    title: '服务维护暂停或当前模型暂不可用',
+    samples: ['中转已暂停', '当前暂无可用线路支持该小说模型', '服务暂时不可用'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '站长临时维护中，或所选小说模型暂时不可用。',
+    ],
+    fixes: [
+      '稍等片刻后重试；小说用户可先尝试切换模型，或通过下单平台私信客服确认维护状态。',
+    ],
+  },
+  {
+    id: 'net-fetch',
+    category: 'network',
+    categoryLabel: '网络与服务异常',
+    status: '网络错误',
+    title: 'Failed to fetch / Timeout / 网页打不开',
+    samples: ['Failed to fetch', 'TypeError: NetworkError', 'ERR_CONNECTION_TIMED_OUT', 'Connection reset'],
+    chargeNote: '请求未到达，不扣费',
+    causes: [
+      '本地运营商网络波动或局部线路阻断（常见于部分移动宽带、校园网）。',
+      '代理软件节点不稳定或规则分流异常。',
+      '客户端填错了接口域名（例如多写了路径或拼写错误）。',
+    ],
+    fixes: [
+      '开启「魔法 / 梯子（科学上网）」或更换一个稳定节点后重试。',
+      '核对接口地址是否为 https://relay.tenshimomone.com/（不要写成 nai.tenshimomone.com 或 redeem.tenshimomone.com）。',
+    ],
+  },
+]
+
+const filtered = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  return errors.filter((item) => {
+    if (activeCat.value !== 'all' && item.category !== activeCat.value) return false
+    if (!q) return true
+    const haystack = [
+      item.status,
+      item.title,
+      item.categoryLabel,
+      ...item.samples,
+      ...item.causes,
+      ...item.fixes,
+    ]
+      .join(' ')
+      .toLowerCase()
+    return haystack.includes(q)
+  })
+})
+</script>
+
+<template>
+  <div class="sk-err-center">
+    <div class="sk-safe-banner">
+      <div class="sk-safe-title">🛡️ 扣费安心保障：以下所有失败情况均「100% 不扣点数、不扣 V5 体力」</div>
+      <p>
+        包括 <strong>400 参数拒绝</strong>、<strong>401/403 鉴权失败</strong>、<strong>402 余额/体力不足</strong>、<strong>409 重复提交</strong>、<strong>429 限流</strong>、<strong>502 缺图/断流</strong>、<strong>503 服务繁忙或维护</strong>，以及<strong>排队等待期间主动取消</strong>。系统只有在确认完整生成结果后才会结算。
+      </p>
+    </div>
+
+    <div class="sk-err-controls">
+      <input
+        v-model="query"
+        type="search"
+        class="sk-err-search"
+        placeholder="🔎 输入报错关键词或状态码快速过滤，如：402、429、Vibe、精准参考、KEY_EXPIRED、Failed to fetch..."
+      />
+      <div class="sk-err-cats">
+        <button
+          v-for="cat in categories"
+          :key="cat.key"
+          type="button"
+          :class="{ active: activeCat === cat.key }"
+          @click="activeCat = cat.key"
+        >
+          {{ cat.label }}
+        </button>
+      </div>
+    </div>
+
+    <div class="sk-err-count">共匹配 <strong>{{ filtered.length }}</strong> 条报错说明</div>
+
+    <div v-if="filtered.length === 0" class="sk-err-empty">
+      没有找到匹配「{{ query }}」的记录。请尝试缩短关键词（例如只搜数字状态码），或携带<strong>报错截图</strong>与 <code>X-Request-Id</code> 私信店铺客服排查。
+    </div>
+
+    <div v-else class="sk-err-list">
+      <article v-for="item in filtered" :key="item.id" class="sk-err-card">
+        <div class="sk-err-head">
+          <div class="sk-err-head-left">
+            <span class="sk-badge sk-badge-red">{{ item.status }}</span>
+            <span class="sk-badge sk-badge-sakura">{{ item.categoryLabel }}</span>
+            <h3>{{ item.title }}</h3>
+          </div>
+          <span class="sk-badge sk-badge-green">{{ item.chargeNote }}</span>
+        </div>
+
+        <div class="sk-err-samples">
+          <span class="sk-err-label">常见提示：</span>
+          <code v-for="s in item.samples" :key="s">{{ s }}</code>
+        </div>
+
+        <div class="sk-err-cols">
+          <div>
+            <div class="sk-err-sub">可能原因</div>
+            <ul>
+              <li v-for="c in item.causes" :key="c">{{ c }}</li>
+            </ul>
+          </div>
+          <div>
+            <div class="sk-err-sub">解决方法</div>
+            <ul>
+              <li v-for="f in item.fixes" :key="f">{{ f }}</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.sk-safe-banner {
+  margin: 16px 0 20px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--sakura-green-bg);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+}
+
+.sk-safe-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--sakura-green);
+  margin-bottom: 6px;
+}
+
+.sk-safe-banner p {
+  margin: 0 !important;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--vp-c-text-1);
+}
+
+.sk-err-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sk-err-search {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--sakura-border-strong);
+  background: var(--sakura-surface);
+  color: var(--vp-c-text-1);
+  font-size: 0.92rem;
+}
+
+.sk-err-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sk-err-cats button {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  border: 1px solid var(--sakura-border);
+  background: var(--sakura-surface);
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sk-err-cats button.active {
+  background: var(--vp-c-brand-1);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.dark .sk-err-cats button.active {
+  color: #1f141c;
+}
+
+.sk-err-count {
+  font-size: 0.84rem;
+  color: var(--vp-c-text-3);
+  margin-bottom: 12px;
+}
+
+.sk-err-empty {
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--sakura-surface);
+  border: 1px dashed var(--sakura-border-strong);
+  text-align: center;
+  color: var(--vp-c-text-2);
+}
+
+.sk-err-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sk-err-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--sakura-surface);
+  border: 1px solid var(--sakura-border);
+  box-shadow: var(--sakura-shadow);
+}
+
+.sk-err-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.sk-err-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sk-err-head h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 1rem !important;
+  font-weight: 800;
+  color: var(--vp-c-text-1);
+}
+
+.sk-err-samples {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+}
+
+.sk-err-label {
+  color: var(--vp-c-text-3);
+  font-weight: 700;
+}
+
+.sk-err-samples code {
+  font-size: 0.8rem;
+}
+
+.sk-err-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--sakura-border);
+}
+
+@media (max-width: 720px) {
+  .sk-err-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sk-err-sub {
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: var(--vp-c-brand-1);
+  margin-bottom: 4px;
+}
+
+.sk-err-cols ul {
+  margin: 0 !important;
+  padding-left: 18px !important;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--vp-c-text-2);
+}
+
+.sk-err-cols li + li {
+  margin-top: 4px;
+}
+</style>

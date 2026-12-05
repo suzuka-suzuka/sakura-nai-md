@@ -1,0 +1,266 @@
+<script setup lang="ts">
+async function copy(text: string) {
+  try {
+    await navigator.clipboard.writeText(text)
+  } catch {
+    const ta = document.createElement('textarea')
+    ta.value = text
+    document.body.appendChild(ta)
+    ta.select()
+    document.execCommand('copy')
+    document.body.removeChild(ta)
+  }
+  window.dispatchEvent(new CustomEvent('sk-toast', { detail: `✅ 已复制：${text}` }))
+}
+</script>
+
+<template>
+  <div class="sk-home-section">
+    <div class="sk-onboard-banner">
+      <div class="sk-onboard-head">
+        <span class="sk-onboard-title">⚡ 新手 2 步上手（无需通读全站，按需直达对应专区）</span>
+        <span class="sk-badge sk-badge-green">原版 V5 / V4.5 绘图 · 独立小说月卡 · 官网同价点数</span>
+      </div>
+      <div class="sk-onboard-steps">
+        <div class="sk-step-card">
+          <div class="sk-step-kicker">第一步（必做）· 兑换密钥</div>
+          <p>
+            前往 <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener">密钥兑换页 ↗</a>，粘贴买到的
+            <code>CDK-</code> 兑换码，当场复制保存生成的 <code>skr_</code> 开头密钥。
+          </p>
+          <div class="sk-step-actions">
+            <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-primary">🔑 去兑换页换密钥 ↗</a>
+            <a href="/guide/redeem" class="sk-pill">📋 查看套餐与权益</a>
+          </div>
+        </div>
+        <div class="sk-step-card">
+          <div class="sk-step-kicker">第二步（按需选择）· 接入使用</div>
+          <p>
+            <strong>绘图用户</strong>推荐直接打开星绘网页或按客户端教程配置；<strong>小说用户</strong>直接前往小说专区（绘图与小说密钥独立，不可混用）。
+          </p>
+          <div class="sk-step-actions">
+            <a href="/drawing/web" class="sk-pill">🌐 网页画图</a>
+            <a href="/drawing/sillytavern" class="sk-pill">🍺 酒馆配图</a>
+            <a href="/novel/" class="sk-pill">📖 小说接入</a>
+            <a href="/errors/" class="sk-pill">🔧 报错自查</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sk-quick-grid">
+      <div class="sk-quick-card">
+        <div class="sk-quick-top">
+          <span>① 密钥兑换页</span>
+          <span class="sk-badge sk-badge-sakura">第一步必去</span>
+        </div>
+        <div class="sk-quick-val">https://redeem.tenshimomone.com/</div>
+        <div class="sk-quick-btns">
+          <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill">↗ 打开兑换页</a>
+          <button type="button" class="sk-pill" @click="copy('https://redeem.tenshimomone.com/')">📋 复制</button>
+        </div>
+      </div>
+
+      <div class="sk-quick-card">
+        <div class="sk-quick-top">
+          <span>② 网页在线画图</span>
+          <span class="sk-badge sk-badge-green">免安装直连</span>
+        </div>
+        <div class="sk-quick-val">https://nai.tenshimomone.com/</div>
+        <div class="sk-quick-btns">
+          <a href="https://nai.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill">↗ 打开画图网页</a>
+          <button type="button" class="sk-pill" @click="copy('https://nai.tenshimomone.com/')">📋 复制</button>
+        </div>
+      </div>
+
+      <div class="sk-quick-card">
+        <div class="sk-quick-top">
+          <span>③ 接口地址 (Base URL)</span>
+          <span class="sk-badge sk-badge-amber">绘图/小说客户端</span>
+        </div>
+        <div class="sk-quick-val">https://relay.tenshimomone.com/</div>
+        <div class="sk-quick-btns">
+          <button type="button" class="sk-pill" @click="copy('https://relay.tenshimomone.com/')">📋 复制绘图根地址</button>
+          <button type="button" class="sk-pill" @click="copy('https://relay.tenshimomone.com/v1')">📋 复制小说 /v1</button>
+        </div>
+      </div>
+
+      <div class="sk-quick-card">
+        <div class="sk-quick-top">
+          <span>④ API Key / Token 规范</span>
+          <span class="sk-badge sk-badge-red">勿加 Bearer</span>
+        </div>
+        <div class="sk-quick-val">只填 <code>skr_</code> 开头完整密钥</div>
+        <div class="sk-quick-note">绘图密钥与小说密钥分别鉴权，不可互用；请勿手动加 <code>Bearer </code> 前缀。</div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.sk-onboard-banner {
+  background: var(--sakura-surface);
+  border: 1px solid var(--sakura-border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--sakura-shadow);
+  margin-bottom: 18px;
+}
+
+.sk-onboard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sk-onboard-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--vp-c-text-1);
+}
+
+.sk-onboard-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .sk-onboard-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sk-step-card {
+  background: var(--sakura-elevated);
+  border: 1px solid var(--sakura-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sk-step-kicker {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--vp-c-brand-1);
+}
+
+.sk-step-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+}
+
+.sk-step-card a {
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
+}
+
+.sk-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sk-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 1024px) {
+  .sk-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .sk-quick-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sk-quick-card {
+  background: var(--sakura-surface);
+  border: 1px solid var(--sakura-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--sakura-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sk-quick-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--vp-c-text-2);
+}
+
+.sk-quick-val {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+  word-break: break-all;
+}
+
+.sk-quick-note {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--vp-c-text-3);
+}
+
+.sk-quick-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--sakura-border-strong);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: all 0.16s ease;
+}
+
+.sk-pill:hover {
+  background: var(--vp-c-brand-1);
+  color: #ffffff !important;
+}
+
+.dark .sk-pill:hover {
+  color: #1f141c !important;
+}
+
+.sk-pill-primary {
+  background: var(--vp-c-brand-1);
+  color: #ffffff !important;
+  border-color: transparent;
+}
+
+.dark .sk-pill-primary {
+  color: #1f141c !important;
+}
+</style>

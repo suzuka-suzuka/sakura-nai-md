@@ -1,0 +1,143 @@
+# 绘图与图像工具接口
+
+本页所有接口均需要**绘图专用 `skr_` 密钥**。
+
+## 一、支持的模型 ID 白名单
+
+| 模型系列 | 文生图 / 图生图模型 ID | 局部重绘（`action: "infill"`）模型 ID |
+| --- | --- | --- |
+| **V5 Full（标准 High）** | `nai-diffusion-5-full` | `nai-diffusion-5-full-inpainting` |
+| **V5 Full Medium（节约模式）** | `nai-diffusion-5-full-medium` | `nai-diffusion-5-full-medium-inpainting` |
+| **V5 Curated** | `nai-diffusion-5-curated` | — |
+| **V4.5 Full** | `nai-diffusion-4-5-full` | `nai-diffusion-4-5-full-inpainting` |
+| **V4.5 Curated** | `nai-diffusion-4-5-curated` | `nai-diffusion-4-5-curated-inpainting` |
+| **V4 Full** | `nai-diffusion-4-full` | `nai-diffusion-4-full-inpainting` |
+| **V4 Curated** | `nai-diffusion-4-curated-preview` | `nai-diffusion-4-curated-inpainting` |
+| **V3 / Furry V3** | `nai-diffusion-3`、`nai-diffusion-furry-3` | `nai-diffusion-3-inpainting`、`nai-diffusion-furry-3-inpainting` |
+
+---
+
+## 二、图像生成（非流式 & 流式）
+
+- **非流式生成**：`POST /ai/generate-image`（通常返回 `application/zip` 图片压缩包或 JSON）
+- **流式生成**：`POST /ai/generate-image-stream`
+
+### 1. 请求体格式（双格式支持）
+
+1. **`Content-Type: application/json`**：标准 NovelAI JSON 请求体（图片、蒙版、参考图使用 Base64 编码）。
+2. **`Content-Type: multipart/form-data`**：兼容 Aaalice NAI Launcher 等客户端，将 JSON 参数放在 `request` 分块，原始图片/蒙版/参考图作为二进制文件分块提交。
+
+### 2. 流式响应格式（`parameters.stream`）
+
+| `parameters.stream` 值 | 响应 Content-Type | 说明 |
+| --- | --- | --- |
+| `"sse"` 或省略 | `text/event-stream` | 标准 SSE 事件流，包含中间预览帧与最终 `final` 图片事件 |
+| `"msgpack"` | `application/x-msgpack` / `application/octet-stream` | NovelAI 原生 MessagePack 二进制流（4 字节大端帧长前缀 + MessagePack 载荷） |
+
+### 3. 核心参数约束
+
+- `action`：必须为 `"generate"`、`"img2img"` 或 `"infill"`。
+- `parameters.width` / `height`：均为 `64` 的倍数，范围 `64 ~ 2048`，且 `width × height ≤ 3,145,728`。
+- `parameters.steps`：`1 ~ 50`（使用 `nai-diffusion-5-full-medium` 时自动锁定为 `14` 步与 `k_euler_ancestral`、Guidance Rescale `0`，并使用官方 Heavy 负向预设）。
+- `parameters.n_samples`：`1 ~ 8`。
+- 单张基础消耗上限：`≤ 140 Anlas`。
+- **互斥与禁用项**：
+  - 不支持生图内嵌 `parameters.upscale`（请改用独立 `/ai/upscale`）；
+  - 不支持 `parameters.sm_dyn`（动态 SMEA）；
+  - 精准参考（`director_reference_images`）仅支持 V4.5 / V5 的 `generate` 与 `img2img`；
+  - Vibe（`reference_image_multiple`）不支持 V5 及 `infill`；
+  - 精准参考与 Vibe **不可同时出现**；
+  - `upscaled_enhance: true`（V5 Max 增强）仅支持 V5 的 `img2img`；
+  - `skip_cfg_above_sigma`（Variety+）不支持 V5；
+  - `infill` 必须提供 `mask` 且原图与蒙版实际尺寸须与 `width × height` 完全一致。
+
+### 4. `curl` 调用示例（非流式文生图）
+
+```bash
+curl -sS -X POST https://relay.tenshimomone.com/ai/generate-image \
+  -H "Authorization: Bearer skr_你的绘图密钥" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/zip" \
+  -d '{
+    "input": "1girl, solo, silver hair, cherry blossoms, dusk, masterpiece",
+    "model": "nai-diffusion-5-full",
+    "action": "generate",
+    "parameters": {
+      "width": 832,
+      "height": 1216,
+      "steps": 28,
+      "scale": 5,
+      "sampler": "k_euler_ancestral",
+      "n_samples": 1,
+      "negative_prompt": "lowres, bad anatomy, text, watermark"
+    }
+  }' \
+  --output output.zip
+```
+
+---
+
+## 三、Vibe 编码接口
+
+```http
+POST /ai/encode-vibe
+Authorization: Bearer skr_...
+Content-Type: application/json (或 multipart/form-data)
+```
+
+- 仅支持 **V4 / V4.5** 系列模型（`model` 以 `nai-diffusion-4` 开头）。
+- 每次编码固定消耗 **2 Anlas**；编码后的结果可在后续生图中无限复用，不再重复扣编码费。
+
+```json
+{
+  "image": "<Base64 图片数据>",
+  "information_extracted": 1,
+  "model": "nai-diffusion-4-5-full"
+}
+```
+
+---
+
+## 四、独立图片放大接口
+
+```http
+POST /ai/upscale
+Authorization: Bearer skr_...
+Content-Type: application/json (或 multipart/form-data)
+```
+
+- `model` 必须为 `nai-diffusion-5-curated`。
+- 输入图片最大支持 `3,145,728` 像素；按读取到的图片实际尺寸计费（Opus 会员 `≤ 640×640` 免费，其余 1～4 Anlas）。
+
+```json
+{
+  "image": "<Base64 图片数据>",
+  "model": "nai-diffusion-5-curated",
+  "scale": 4
+}
+```
+
+---
+
+## 五、图像工具接口（Director Tools）
+
+```http
+POST /ai/augment-image
+Authorization: Bearer skr_...
+Content-Type: application/json (或 multipart/form-data)
+```
+
+- `req_type` 支持：`"lineart"`、`"sketch"`、`"bg-removal"`、`"declutter"`、`"colorize"`、`"emotion"`。
+- `width` / `height` 必须与实际图片尺寸完全一致，且 `width × height ≤ 3,145,728`。
+- 除 `bg-removal` 必扣点数外，其余 5 项在 Opus 会员 `≤ 1,048,576` 像素时免费。
+
+---
+
+## 六、标签补全查询
+
+```http
+GET /ai/generate-image/suggest-tags?model=nai-diffusion-4-5-full&prompt=silver
+Authorization: Bearer skr_...
+```
+
+用于前端或客户端获取 Danbooru 标签补全建议，不扣点数与体力。
