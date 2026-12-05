@@ -18,31 +18,40 @@ async function copy(text: string) {
   <div class="sk-home-section">
     <div class="sk-onboard-banner">
       <div class="sk-onboard-head">
-        <span class="sk-onboard-title">⚡ 刚买到 <code>CDK-</code> 兑换码？照着这 2 步 1 分钟开用：</span>
-        <span class="sk-badge sk-badge-red">重要：CDK- 不能直接填进软件，必须先兑换成 skr_ 密钥！</span>
+        <span class="sk-onboard-title">⚡ 刚买到 <code>CDK-</code> 兑换码？按这 2 步 1 分钟开用</span>
+        <span class="sk-badge sk-badge-red">重要：CDK- 不能直接填进软件，须先兑换成 skr_ 密钥！</span>
       </div>
       <div class="sk-onboard-steps">
         <div class="sk-step-card sk-step-primary">
-          <div class="sk-step-kicker">第一步（所有人必做）· 把 CDK- 兑换码换成 skr_ 密钥</div>
-          <p>
-            点下方按钮打开 <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener">密钥兑换页 ↗</a>，粘贴买到的
-            <code>CDK-</code> 兑换码并点击「兑换」，<strong>当场复制保存生成的 <code>skr_</code> 开头密钥</strong>（关闭页面后无法再次查看）。
-          </p>
+          <div>
+            <div class="sk-step-kicker">第一步（必做）· 把 CDK- 兑换码换成 skr_ 密钥</div>
+            <p>
+              打开 <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener">密钥兑换页 ↗</a>，粘贴买到的
+              <code>CDK-</code> 兑换码并点击「兑换」，<strong>当场复制保存生成的 <code>skr_</code> 开头密钥</strong>（关闭页面后无法再次查看）。
+            </p>
+          </div>
           <div class="sk-step-actions">
             <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-primary">🔑 立即去兑换页换密钥 ↗</a>
-            <a href="/guide/redeem" class="sk-pill">📋 套餐权益 &amp; 详细兑换说明</a>
+            <a href="/guide/redeem" class="sk-pill">📋 套餐权益与兑换说明</a>
+            <a href="/errors/" class="sk-pill">🔧 遇到报错点这里</a>
           </div>
         </div>
+
         <div class="sk-step-card">
-          <div class="sk-step-kicker">第二步（按需选择）· 拿到 skr_ 密钥后直接接入</div>
-          <p>
-            <strong>最省心画图：</strong>直接打开星绘网页粘贴 <code>skr_</code> 密钥即可开画！用客户端、酒馆配图或小说月卡请直接点对应入口（绘图与小说密钥不可混用）。
-          </p>
+          <div>
+            <div class="sk-step-kicker">第二步（按需选 1 种）· 拿到 skr_ 密钥后直接接入</div>
+            <p>
+              <strong>最省心免安装：</strong>直接打开星绘网页粘贴 <code>skr_</code> 密钥开画；使用桌面客户端、酒馆配图或小说月卡，直接点下方对应工具跳转教程（绘图与小说密钥不可混用）。
+            </p>
+          </div>
           <div class="sk-step-actions">
             <a href="https://nai.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-green">🎨 打开网页直接画图 ↗</a>
             <a href="/drawing/web" class="sk-pill">🌐 网页教程</a>
+            <a href="/drawing/aaalice" class="sk-pill">💻 Aaalice 客户端</a>
+            <a href="/drawing/anr" class="sk-pill">🧰 ANR 批量工作台</a>
             <a href="/drawing/sillytavern" class="sk-pill">🍺 酒馆配图</a>
             <a href="/novel/" class="sk-pill">📖 小说接入</a>
+            <a href="/drawing/other" class="sk-pill">🔌 其他客户端</a>
           </div>
         </div>
       </div>
@@ -158,7 +167,7 @@ async function copy(text: string) {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 
 .sk-step-primary {
@@ -167,9 +176,10 @@ async function copy(text: string) {
 }
 
 .sk-step-kicker {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 800;
   color: var(--vp-c-brand-1);
+  margin-bottom: 6px;
 }
 
 .sk-step-card p {
@@ -187,7 +197,7 @@ async function copy(text: string) {
 .sk-step-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .sk-quick-grid {
