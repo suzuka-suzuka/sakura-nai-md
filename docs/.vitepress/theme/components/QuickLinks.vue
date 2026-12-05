@@ -16,7 +16,8 @@ async function copy(text: string) {
 
 <template>
   <div class="sk-home-section">
-    <div class="sk-onboard-banner">
+    <div class="sk-home-container">
+      <div class="sk-onboard-banner">
       <div class="sk-onboard-head">
         <span class="sk-onboard-title">⚡ 刚买到 <code>CDK-</code> 兑换码？按这 2 步 1 分钟开用</span>
         <span class="sk-badge sk-badge-red">重要：CDK- 不能直接填进软件，须先兑换成 skr_ 密钥！</span>
@@ -107,20 +108,32 @@ async function copy(text: string) {
     <div class="sk-section-divider">
       <span>📚 完整文档专区（按需查阅）</span>
     </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
 .sk-home-section {
-  max-width: 1152px;
-  margin: 0 auto 24px;
+  position: relative;
   padding: 0 24px;
+  margin-bottom: 24px;
 }
 
-@media (max-width: 640px) {
+@media (min-width: 640px) {
   .sk-home-section {
-    padding: 0 16px;
+    padding: 0 48px;
   }
+}
+
+@media (min-width: 960px) {
+  .sk-home-section {
+    padding: 0 64px;
+  }
+}
+
+.sk-home-container {
+  margin: 0 auto;
+  max-width: 1152px;
 }
 
 .sk-onboard-banner {
