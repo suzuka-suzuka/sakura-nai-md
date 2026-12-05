@@ -42,6 +42,15 @@ export default defineConfig({
             { text: '新手常见问答', link: '/guide/faq' },
           ],
         },
+        {
+          text: '下一步去哪里',
+          items: [
+            { text: '🎨 绘图接入教程', link: '/drawing/' },
+            { text: '📖 小说接入教程', link: '/novel/' },
+            { text: '🧮 点数与体力精算器', link: '/features/' },
+            { text: '🔧 报错排障中心', link: '/errors/' },
+          ],
+        },
       ],
       '/drawing/': [
         {
