@@ -124,24 +124,138 @@
   border-color: var(--sakura-border-strong) !important;
 }
 
+/* Suppress duplicate VitePress external link arrow on our custom buttons */
+.sk-no-ext-icon::after,
+.sk-pill::after {
+  display: none !important;
+}
+
 /* Tables & Badges inside Markdown */
 .vp-doc table {
   display: table;
   width: 100%;
   border-collapse: collapse;
-  overflow-x: auto;
-}
-
-@media (max-width: 768px) {
-  .vp-doc table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
 }
 
 .vp-doc th {
   white-space: nowrap;
+}
+
+.vp-doc code {
+  overflow-wrap: anywhere;
+}
+
+/* Mobile-First Responsive Table Cards (zero horizontal cutoff on phones) */
+@media (max-width: 720px) {
+  .vp-doc ol,
+  .vp-doc ul {
+    padding-left: 1.15rem;
+  }
+
+  .vp-doc table.sk-mobile-cards {
+    display: block;
+    width: 100%;
+    border: none;
+    background: transparent;
+    overflow: visible;
+    margin: 14px 0;
+  }
+
+  .vp-doc table.sk-mobile-cards thead {
+    display: none;
+  }
+
+  .vp-doc table.sk-mobile-cards tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .vp-doc table.sk-mobile-cards tr {
+    display: block;
+    width: 100%;
+    background: var(--sakura-surface) !important;
+    border: 1px solid var(--sakura-border) !important;
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: var(--sakura-shadow);
+  }
+
+  .vp-doc table.sk-mobile-cards td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 7px 0 !important;
+    border: none !important;
+    border-bottom: 1px dashed var(--sakura-border) !important;
+    text-align: left !important;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    word-break: break-word;
+  }
+
+  .vp-doc table.sk-mobile-cards td:last-child {
+    border-bottom: none !important;
+    padding-bottom: 2px !important;
+  }
+
+  .vp-doc table.sk-mobile-cards td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--vp-c-text-3);
+    min-width: 76px;
+    max-width: 40%;
+    line-height: 1.55;
+  }
+
+  /* First column acts as the Card Header */
+  .vp-doc table.sk-mobile-cards td:first-child {
+    display: block;
+    padding: 2px 0 9px !important;
+    margin-bottom: 4px;
+    border-bottom: 1.5px solid var(--sakura-border-strong) !important;
+    font-weight: 800;
+    font-size: 0.96rem;
+    color: var(--vp-c-text-1);
+  }
+
+  .vp-doc table.sk-mobile-cards td:first-child::before {
+    display: none;
+  }
+
+  /* Long descriptions stack label on top, full-width text below */
+  .vp-doc table.sk-mobile-cards td.sk-td-stack {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .vp-doc table.sk-mobile-cards td.sk-td-stack::before {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .vp-doc table.sk-mobile-cards .sk-td-val {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: right;
+  }
+
+  .vp-doc table.sk-mobile-cards td.sk-td-stack .sk-td-val {
+    width: 100%;
+    text-align: left;
+  }
+
+  /* Fallback if JS has not run yet */
+  .vp-doc table:not(.sk-mobile-cards) {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 .sk-badge {
@@ -154,6 +268,8 @@
   font-weight: 700;
   line-height: 1.45;
   vertical-align: middle;
+  max-width: 100%;
+  white-space: normal;
 }
 
 .sk-badge-sakura {

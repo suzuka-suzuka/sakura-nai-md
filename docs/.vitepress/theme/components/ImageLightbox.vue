@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useRoute } from 'vitepress'
 
 const route = useRoute()
@@ -14,10 +14,46 @@ const toastVisible = ref(false)
 const toastText = ref('')
 let toastTimer: ReturnType<typeof setTimeout> | null = null
 
-function refreshPageImages() {
+function enhanceMobileTables() {
+  if (typeof document === 'undefined') return
+  const tables = Array.from(document.querySelectorAll<HTMLTableElement>('.vp-doc table'))
+  for (const table of tables) {
+    const headers = Array.from(table.querySelectorAll('thead th')).map((th) =>
+      (th.textContent || '').trim()
+    )
+    if (!headers.length) continue
+    table.classList.add('sk-mobile-cards')
+    const rows = Array.from(table.querySelectorAll('tbody tr'))
+    for (const row of rows) {
+      const cells = Array.from(row.querySelectorAll('td'))
+      cells.forEach((td, idx) => {
+        const fullLabel = headers[idx] || ''
+        const shortLabel = fullLabel.replace(/（[^）]{6,}）/g, '').trim() || fullLabel
+        td.setAttribute('data-label', shortLabel)
+        if (idx > 0 && !td.querySelector(':scope > .sk-td-val')) {
+          const wrapper = document.createElement('div')
+          wrapper.className = 'sk-td-val'
+          while (td.firstChild) {
+            wrapper.appendChild(td.firstChild)
+          }
+          td.appendChild(wrapper)
+        }
+        const valLen = (td.textContent || '').trim().length
+        if (idx > 0 && (shortLabel.length > 8 || valLen > 16)) {
+          td.classList.add('sk-td-stack')
+        } else {
+          td.classList.remove('sk-td-stack')
+        }
+      })
+    }
+  }
+}
+
+function refreshPageEnhancements() {
   if (typeof document === 'undefined') return
   const imgs = Array.from(document.querySelectorAll<HTMLImageElement>('.sk-figure img.sk-zoomable'))
   pageHasImages.value = imgs.length > 0
+  enhanceMobileTables()
 }
 
 function handleDocumentClick(e: MouseEvent) {
@@ -74,9 +110,11 @@ function onToast(e: Event) {
 
 watch(
   () => route.path,
-  () => {
+  async () => {
     open.value = false
-    setTimeout(refreshPageImages, 80)
+    await nextTick()
+    refreshPageEnhancements()
+    setTimeout(refreshPageEnhancements, 120)
   }
 )
 
@@ -84,7 +122,8 @@ onMounted(() => {
   document.addEventListener('click', handleDocumentClick)
   document.addEventListener('keydown', handleKeydown)
   window.addEventListener('sk-toast', onToast)
-  refreshPageImages()
+  refreshPageEnhancements()
+  setTimeout(refreshPageEnhancements, 150)
 })
 
 onUnmounted(() => {

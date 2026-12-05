@@ -43,7 +43,7 @@ async function copyText() {
       <code class="sk-copy-code">{{ text }}</code>
     </div>
     <div class="sk-copy-actions">
-      <a v-if="href" :href="href" target="_blank" rel="noopener" class="sk-copy-btn sk-copy-link">
+      <a v-if="href" :href="href" target="_blank" rel="noopener" class="sk-copy-btn sk-copy-link sk-no-ext-icon">
         {{ linkText || '↗ 打开链接' }}
       </a>
       <button type="button" class="sk-copy-btn" @click="copyText">
@@ -64,7 +64,7 @@ async function copyText() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 14px;
   flex-wrap: wrap;
   margin: 12px 0;
   padding: 12px 14px;
@@ -79,7 +79,7 @@ async function copyText() {
   flex-direction: column;
   gap: 4px;
   min-width: 0;
-  flex: 1;
+  flex: 1 1 240px;
 }
 
 .sk-copy-label {
@@ -90,7 +90,9 @@ async function copyText() {
 
 .sk-copy-code {
   font-size: 0.88rem;
-  word-break: break-all;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   background: transparent !important;
   padding: 0 !important;
   color: var(--vp-c-brand-1) !important;
@@ -101,6 +103,7 @@ async function copyText() {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .sk-copy-btn {
@@ -108,9 +111,9 @@ async function copyText() {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
   border: 1px solid var(--sakura-border-strong);
   background: var(--vp-c-brand-soft);
@@ -140,5 +143,27 @@ async function copyText() {
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
   border-color: var(--sakura-border-strong);
+}
+
+@media (max-width: 640px) {
+  .sk-copy-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .sk-copy-meta {
+    flex: none;
+    width: 100%;
+  }
+
+  .sk-copy-actions {
+    width: 100%;
+  }
+
+  .sk-copy-btn {
+    flex: 1 1 auto;
+  }
 }
 </style>
