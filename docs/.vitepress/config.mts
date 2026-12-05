@@ -40,16 +40,6 @@ export default defineConfig({
           items: [
             { text: '兑换密钥与套餐权益', link: '/guide/redeem' },
             { text: '新手常见问答', link: '/guide/faq' },
-            { text: '联系我们与售后', link: '/contact' },
-          ],
-        },
-        {
-          text: '下一步去哪里',
-          items: [
-            { text: '🎨 绘图接入教程', link: '/drawing/' },
-            { text: '📖 小说接入教程', link: '/novel/' },
-            { text: '🧮 点数与体力精算器', link: '/features/' },
-            { text: '🔧 报错排障中心', link: '/errors/' },
           ],
         },
       ],
@@ -93,17 +83,6 @@ export default defineConfig({
           text: '报错排障中心',
           items: [
             { text: '报错分类与快速自查', link: '/errors/' },
-            { text: '联系我们与找回密钥', link: '/contact' },
-          ],
-        },
-      ],
-      '/contact': [
-        {
-          text: '售后与支持',
-          items: [
-            { text: '联系我们', link: '/contact' },
-            { text: '新手常见问答', link: '/guide/faq' },
-            { text: '报错排障中心', link: '/errors/' },
           ],
         },
       ],

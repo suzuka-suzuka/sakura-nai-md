@@ -32,8 +32,8 @@ features:
     link: /api/
     linkText: 查阅接口文档
   - icon: 💬
-    title: 新手 FAQ 与售后支持
-    details: 解答原版画质、独立额度隐私、余量查看、国内直连与套餐选型，附淘宝与闲鱼官方店铺找回密钥入口。
+    title: 新手常见问答 FAQ
+    details: 解答原版画质、独立额度与隐私、余量查看、国内直连及各档套餐对号入座选型指南。
     link: /guide/faq
     linkText: 查看常见问题
 ---
