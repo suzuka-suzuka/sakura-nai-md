@@ -34,7 +34,7 @@ const errors: ErrorItem[] = [
     categoryLabel: '鉴权与密钥',
     status: 'HTTP 401',
     title: '密钥无效 / 未填写 / 格式错误',
-    samples: ['401 Unauthorized', '鉴权失败', '无效的密钥'],
+    samples: ['请填写中转密钥（skr_ 开头）', '此处不能填兑换码，请先兑换获取 skr_ 密钥', '请填写 skr_ 中转密钥，而非官方 Token', '中转密钥格式错误', '中转密钥无效或已失效', '401 Unauthorized'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '没有先去兑换页兑换，直接把购买得到的 CDK- 兑换码填进了客户端。',
@@ -53,7 +53,7 @@ const errors: ErrorItem[] = [
     categoryLabel: '鉴权与密钥',
     status: 'HTTP 403',
     title: '密钥已过期（KEY_EXPIRED）或已停用',
-    samples: ['KEY_EXPIRED', '密钥已过期', '密钥已停用'],
+    samples: ['KEY_EXPIRED', '中转密钥已过期，请联系管理员续期', '中转密钥已停用，请联系管理员'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '套餐有效天数已到期（有效天数自兑换成功那一刻起算）。',
@@ -87,7 +87,7 @@ const errors: ErrorItem[] = [
     categoryLabel: '鉴权与密钥',
     status: 'HTTP 403 / 405',
     title: '网站来源未授权（CORS）或请求方法错误',
-    samples: ['该网站未获准连接中转', '请求方法不支持', 'CORS policy blocked'],
+    samples: ['该网站未获准连接中转，请联系管理员', '请求方法不支持', 'CORS policy blocked'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '从未经允许的第三方网页直接发起浏览器跨域请求。',
@@ -103,8 +103,8 @@ const errors: ErrorItem[] = [
     category: 'quota',
     categoryLabel: '额度与体力',
     status: 'HTTP 402',
-    title: '当前密钥不含 V5 免费体力',
-    samples: ['Anlas 不足：当前密钥不含 V5 免费体力'],
+    title: '当前密钥不含 V5 体力',
+    samples: ['Anlas 不足：不含 V5 体力（需 XX，可用 XX）'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '购买的是「月卡：V4.5无限小图（无V5体力）」，但在网页或客户端里选了 V5 / V5 Medium 模型。',
@@ -119,8 +119,8 @@ const errors: ErrorItem[] = [
     category: 'quota',
     categoryLabel: '额度与体力',
     status: 'HTTP 402',
-    title: 'V5 免费体力已用完且无可用点数',
-    samples: ['Anlas 不足：V5 免费体力已用完（每日自动恢复）', 'V5 免费体力不足'],
+    title: 'V5 体力已用完且无可用点数',
+    samples: ['Anlas 不足：V5 体力已用完（需 XX，可用 XX）', 'V5 体力不足（并发占用），请稍后重试'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '当前周期的 V5 体力已消耗完毕，且账户内没有剩余点数可继续按点生成 V5。',
@@ -138,7 +138,7 @@ const errors: ErrorItem[] = [
     categoryLabel: '额度与体力',
     status: 'HTTP 402',
     title: '参数超小图规格或开启了收费附加项，点数不足',
-    samples: ['Anlas 不足：本次参数超出免费规格或包含附加项', 'Anlas 不足：本次需要 XX Anlas'],
+    samples: ['Anlas 不足：超出免费范围（需 XX，可用 XX）', 'Anlas 不足（需 XX，可用 XX）'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '分辨率超过 1,048,576 像素（例如 1024×1536），或步数 > 28 步，或单次张数 > 1。',
@@ -156,7 +156,7 @@ const errors: ErrorItem[] = [
     categoryLabel: '额度与体力',
     status: 'HTTP 503',
     title: 'V5 体力通道暂时繁忙（UPSTREAM_STAMINA_UNAVAILABLE）',
-    samples: ['UPSTREAM_STAMINA_UNAVAILABLE', '上游暂时无法承接本次请求，请稍后重试'],
+    samples: ['UPSTREAM_STAMINA_UNAVAILABLE', '上游暂不可用，请稍后重试'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '高峰期 V5 免费体力通道暂时满载，系统为了保护你的余额，不会擅自改成扣你点数。',
@@ -172,7 +172,7 @@ const errors: ErrorItem[] = [
     categoryLabel: '参数与功能限制',
     status: 'HTTP 400',
     title: '分辨率、步数、张数或单张点数超限',
-    samples: ['生成尺寸必须为 64 的倍数且不超过 2048', '图片不能超过 3,145,728 像素', '单张图片消耗不能超过 140 Anlas'],
+    samples: ['生成尺寸必须为 64 的倍数且不超过 2048', '图片不能超过 3,145,728 像素', '单张消耗超过 140 Anlas，请降低分辨率或步数'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '宽高不是 64 的倍数，或单边超过 2048，或总面积超过 3,145,728 像素。',
@@ -190,12 +190,12 @@ const errors: ErrorItem[] = [
     status: 'HTTP 400',
     title: '精准参考 / Vibe / 局部重绘 / 模型功能互斥',
     samples: [
-      '当前模型不支持 Vibe 参考图（V5 模型暂不支持 Vibe）',
-      '当前模型不支持精准参考图（仅支持 V4.5 与 V5 模型）',
+      'V5 暂不支持 Vibe 参考图',
+      '精准参考图仅支持 V4.5 / V5',
       '角色参考图与 Vibe 不能同时使用',
-      '局部重绘模式不支持精准参考图 / Vibe 参考图',
+      '局部重绘不支持精准参考图 / Vibe 参考图',
       '局部重绘必须使用对应的 inpainting 模型',
-      '原图与蒙版尺寸不一致',
+      '重绘原图/蒙版尺寸与生成画布不一致',
     ],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
@@ -214,11 +214,11 @@ const errors: ErrorItem[] = [
     status: 'HTTP 400',
     title: '启用了不受支持的旧参数或错误字段',
     samples: [
-      '生图参数不支持内嵌 upscale',
-      '暂不支持动态 SMEA 计价，请使用普通 SMEA',
+      '不支持内嵌 upscale，请改用独立放大',
+      '暂不支持动态 SMEA，请改用普通 SMEA',
       'Max 增强仅支持 V5 图生图',
       'Variety+ 参数无效或当前模型不支持',
-      '放大参数无效：仅支持使用 nai-diffusion-5-curated 模型放大图片',
+      '放大仅支持 nai-diffusion-5-curated 模型',
     ],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
@@ -267,7 +267,7 @@ const errors: ErrorItem[] = [
     categoryLabel: '限流与取消',
     status: 'HTTP 429',
     title: '请求过于频繁或触发限流',
-    samples: ['当前请求人数较多，上游触发限流，请稍后重试（未扣点数）', '当前小说请求较多，上游触发限流，请稍后重试', 'Concurrent generation is locked'],
+    samples: ['上游限流，请稍后重试（未扣点数）', '小说上游限流，请稍后重试', 'Concurrent generation is locked'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '高峰期并发请求过多，触发了频率限制。',
@@ -300,7 +300,7 @@ const errors: ErrorItem[] = [
     categoryLabel: '网络与服务异常',
     status: 'HTTP 502 / 500',
     title: '生成中断、返回结果不完整或上游临时波动',
-    samples: ['上游未返回完整生成结果，任务失败，未扣点数', '生成失败，未扣点数', 'NovelAI 服务暂时异常'],
+    samples: ['未返回完整生成结果，未扣点数', '生成失败，未扣点数', 'NovelAI 异常（HTTP 5xx）'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       'NovelAI 官网服务临时波动，或生成流在传输中途断开导致缺图/截断。',
@@ -316,7 +316,7 @@ const errors: ErrorItem[] = [
     categoryLabel: '网络与服务异常',
     status: 'HTTP 503',
     title: '服务维护暂停或当前模型暂不可用',
-    samples: ['中转已暂停', '当前暂无可用线路支持该小说模型', '服务暂时不可用'],
+    samples: ['中转已暂停', '暂无可用线路支持该模型，请稍后重试或换模型', '上游账号异常，请稍后重试（未扣点数）', '暂无可用线路，请联系管理员', '服务额度不足，请联系管理员'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '站长临时维护中，或所选小说模型暂时不可用。',

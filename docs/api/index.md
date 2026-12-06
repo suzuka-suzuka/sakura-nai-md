@@ -49,8 +49,8 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```json
 {
   "statusCode": 402,
-  "message": "Anlas 不足：本次参数超出免费规格或包含附加项，需要 5 Anlas（当前可用 0 Anlas）",
-  "error": "Anlas 不足：本次参数超出免费规格或包含附加项，需要 5 Anlas（当前可用 0 Anlas）",
+  "message": "Anlas 不足：超出免费范围（需 5，可用 0）",
+  "error": "Anlas 不足：超出免费范围（需 5，可用 0）",
   "code": "可选错误码（如 KEY_EXPIRED / UPSTREAM_STAMINA_UNAVAILABLE）",
   "requestId": "a1b2c3d4e5f6g7h8i9"
 }
@@ -63,9 +63,9 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```json
 {
   "statusCode": 429,
-  "message": "当前小说请求较多，上游触发限流，请稍后重试",
+  "message": "小说上游限流，请稍后重试",
   "error": {
-    "message": "当前小说请求较多，上游触发限流，请稍后重试",
+    "message": "小说上游限流，请稍后重试",
     "type": "rate_limit_error"
   },
   "requestId": "a1b2c3d4e5f6g7h8i9"
