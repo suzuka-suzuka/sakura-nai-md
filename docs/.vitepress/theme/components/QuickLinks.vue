@@ -28,7 +28,7 @@ async function copy(text: string) {
             <div class="sk-step-kicker">第一步（必做）· 把 CDK- 兑换码换成 skr_ 密钥</div>
             <p>
               打开 <a href="https://redeem.tenshimomone.com/" target="_blank" rel="noopener">密钥兑换页 ↗</a>，粘贴买到的
-              <code>CDK-</code> 兑换码并点击「兑换」，<strong>当场复制保存生成的 <code>skr_</code> 开头密钥</strong>（关闭页面后无法再次查看）。
+              <code>CDK-</code> 兑换码并设置 <strong>找回口令</strong> 后点击「兑换」，即可复制或下载保存 <code>skr_</code> 密钥（本机自动留存，丢了也可随时凭兑换码 + 口令在兑换页自助找回并查余额）。
             </p>
           </div>
           <div class="sk-step-actions">
