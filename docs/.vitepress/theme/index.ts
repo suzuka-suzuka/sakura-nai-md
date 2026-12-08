@@ -8,12 +8,14 @@ import QuickLinks from './components/QuickLinks.vue'
 import CostCalculator from './components/CostCalculator.vue'
 import ErrorLookup from './components/ErrorLookup.vue'
 import ImageLightbox from './components/ImageLightbox.vue'
+import MaintenanceNotice from './components/MaintenanceNotice.vue'
 import StepFigure from './components/StepFigure.vue'
 
 export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
+      'layout-top': () => h(MaintenanceNotice),
       'home-hero-after': () => h(QuickLinks),
       'layout-bottom': () => h(ImageLightbox),
     })

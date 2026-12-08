@@ -70,13 +70,13 @@
 
 /* Home Hero Refinement: keep onboarding cards visible above the fold */
 .VPHero {
-  padding-top: calc(var(--vp-nav-height) + 20px) !important;
+  padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 20px) !important;
   padding-bottom: 18px !important;
 }
 
 @media (min-width: 960px) {
   .VPHero {
-    padding-top: calc(var(--vp-nav-height) + 28px) !important;
+    padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 28px) !important;
     padding-bottom: 20px !important;
   }
 }
