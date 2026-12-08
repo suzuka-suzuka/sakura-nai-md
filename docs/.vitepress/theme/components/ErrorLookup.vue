@@ -215,19 +215,22 @@ const errors: ErrorItem[] = [
     title: '启用了不受支持的旧参数或错误字段',
     samples: [
       '不支持内嵌 upscale，请改用独立放大',
-      '暂不支持动态 SMEA，请改用普通 SMEA',
+      '动态 SMEA 需要同时开启 sm 和 sm_dyn',
+      '动态 SMEA 仅支持 V3 文生图',
+      'DDIM 不支持动态 SMEA',
       'Max 增强仅支持 V5 图生图',
       'Variety+ 参数无效或当前模型不支持',
       '放大仅支持 nai-diffusion-5-curated 模型',
     ],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
-      '在生图请求里勾选了内嵌放大（upscale），或 V3 模型开了 SMEA DYN，或 V5 模型带入了 Variety+ 参数。',
+      '在生图请求里勾选了内嵌放大（upscale），或 V5 模型带入了 Variety+ 参数。',
+      '在非 V3 模型、图生图/局部重绘或 DDIM 采样器下启用了动态 SMEA，或仅开启了 sm_dyn 而未同时开启 sm。',
       '非 V5 模型或非图生图模式开启了 upscaled_enhance。',
     ],
     fixes: [
       '关闭生图参数里的内置 upscale，需要放大请使用独立的「放大（Upscale）」按钮或接口。',
-      '取消勾选 SMEA DYN（V4.5 / V5 不需要 SMEA）；V5 模型请关闭 Variety+。',
+      '动态 SMEA（SMEA DYN）仅支持 V3 / Furry V3 文生图，需同时开启普通 SMEA（sm）且不能使用 DDIM 采样器（V4.5 / V5 不需要 SMEA）；V5 模型请关闭 Variety+。',
     ],
   },
   {

@@ -23,6 +23,6 @@ Auto-NovelAI-Refactor（简称 ANR）是开源本地 WebUI（无需显卡），�
 
 ::: tip 使用小贴士
 - 支持流式预览与多任务排队；
-- 如使用旧版 V3 模型，**请勿勾选 `SMEA DYN`**（V4.5 / V5 无此项，可正常使用）；
+- 如使用旧版 V3 模型，已支持勾选 `SMEA` 及 `SMEA DYN`（动态 SMEA 仅支持 V3 文生图且不可使用 DDIM 采样器；V4.5 / V5 无此项，可正常使用）；
 - 如只需日常轻度画图，推荐直接使用 [星绘网页](/drawing/web) 或 [Aaalice 客户端](/drawing/aaalice)。
 :::

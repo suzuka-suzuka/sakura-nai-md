@@ -5,6 +5,7 @@ import {
   estimateGenerationCost,
   estimateUpscaleCost,
   isMediumModel,
+  isV3Model,
   isV4Model,
   isV45Model,
   isV5Model,
@@ -13,6 +14,7 @@ import {
 
 type ToolTab = 'generate' | 'upscale' | 'augment'
 type TierKey = 'opus_stamina' | 'opus_v45_only' | 'opus_no_stamina' | 'points_only'
+type SmeaMode = 'off' | 'smea' | 'dyn'
 
 const activeTab = ref<ToolTab>('generate')
 const tier = ref<TierKey>('opus_stamina')
@@ -26,6 +28,7 @@ const height = ref(1216)
 const steps = ref(28)
 const nSamples = ref(1)
 const strength = ref(0.7)
+const smeaMode = ref<SmeaMode>('off')
 const upscaledEnhance = ref(false)
 const directorCount = ref(0)
 const vibeCount = ref(0)
@@ -58,11 +61,14 @@ watch(preset, (val) => {
 const isMed = computed(() => isMediumModel(model.value))
 const isV5 = computed(() => isV5Model(model.value))
 const isV4 = computed(() => isV4Model(model.value))
+const isV3 = computed(() => isV3Model(model.value))
+const canSmea = computed(() => isV3.value && mode.value === 'generate')
 const canDirector = computed(() => mode.value !== 'infill' && (isV5.value || isV45Model(model.value)))
 const canVibe = computed(() => mode.value !== 'infill' && isV4.value)
 const canMaxEnhance = computed(() => isV5.value && mode.value === 'img2img')
 
 watch([model, mode], () => {
+  if (!canSmea.value) smeaMode.value = 'off'
   if (!canMaxEnhance.value) upscaledEnhance.value = false
   if (!canDirector.value) directorCount.value = 0
   if (!canVibe.value) {
@@ -100,7 +106,8 @@ const genResult = computed(() =>
       nSamples: Number(nSamples.value) || 1,
       mode: mode.value,
       strength: Number(strength.value) || 0.7,
-      autoSmea: false,
+      autoSmea: canSmea.value && smeaMode.value !== 'off',
+      smeaDyn: canSmea.value && smeaMode.value === 'dyn',
       upscaledEnhance: upscaledEnhance.value,
       directorCount: Number(directorCount.value) || 0,
       vibeCount: Number(vibeCount.value) || 0,
@@ -167,6 +174,7 @@ const extraTip = computed(() => {
             <option value="nai-diffusion-4-5-full">V4.5 Full（会员小图无限免点）</option>
             <option value="nai-diffusion-4-5-curated">V4.5 Curated（会员小图无限免点）</option>
             <option value="nai-diffusion-4-full">V4 Full（会员小图无限免点）</option>
+            <option value="nai-diffusion-3">V3 / Furry V3（支持 SMEA / DYN · 会员小图免点）</option>
           </select>
         </label>
 
@@ -210,6 +218,15 @@ const extraTip = computed(() => {
         <label v-if="mode !== 'generate'" class="sk-field">
           <span>重绘 / 图生图强度 (Strength: {{ strength }})</span>
           <input v-model.number="strength" type="range" min="0.05" max="1" step="0.05" />
+        </label>
+
+        <label v-if="canSmea" class="sk-field">
+          <span>V3 SMEA 模式（仅 V3 文生图可用 · 不支持 DDIM）</span>
+          <select v-model="smeaMode">
+            <option value="off">关闭 SMEA（×1.0）</option>
+            <option value="smea">普通 SMEA（sm: true · ×1.2）</option>
+            <option value="dyn">动态 SMEA DYN（sm + sm_dyn · ×1.4）</option>
+          </select>
         </label>
 
         <label v-if="canMaxEnhance" class="sk-field sk-checkbox-field">

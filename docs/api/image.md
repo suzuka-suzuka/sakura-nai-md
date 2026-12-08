@@ -43,7 +43,7 @@
 - 单张基础消耗上限：`≤ 140 Anlas`。
 - **互斥与禁用项**：
   - 不支持生图内嵌 `parameters.upscale`（请改用独立 `/ai/upscale`）；
-  - 不支持 `parameters.sm_dyn`（动态 SMEA）；
+  - `parameters.sm_dyn: true`（动态 SMEA，计费倍率 ×1.4；普通 SMEA `sm: true` 为 ×1.2）：仅支持 V3 / Furry V3（`nai-diffusion-3`、`nai-diffusion-furry-3`）的 `generate` 文生图，须同时开启 `parameters.sm: true`，且不支持 `ddim` / `ddim_v3` 采样器（Opus 会员小图仍减免首张）；
   - 精准参考（`director_reference_images`）仅支持 V4.5 / V5 的 `generate` 与 `img2img`；
   - Vibe（`reference_image_multiple`）不支持 V5 及 `infill`；
   - 精准参考与 Vibe **不可同时出现**；

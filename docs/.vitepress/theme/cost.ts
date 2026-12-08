@@ -11,6 +11,7 @@ export interface GenerationParams {
   mode: GenMode
   strength: number
   autoSmea: boolean
+  smeaDyn: boolean
   upscaledEnhance: boolean
   directorCount: number
   vibeCount: number
@@ -38,6 +39,7 @@ export interface CostBreakdown {
   warnings: string[]
 }
 
+export const isV3Model = (model: string) => model === 'nai-diffusion-3' || model === 'nai-diffusion-furry-3'
 export const isV4Model = (model: string) => model.startsWith('nai-diffusion-4')
 export const isV45Model = (model: string) => model.startsWith('nai-diffusion-4-5-')
 export const isV5Model = (model: string) => model.startsWith('nai-diffusion-5')
@@ -98,11 +100,12 @@ export function estimateGenerationCost(params: GenerationParams, account: Accoun
   const allowance = !v5 || account.hasV5Stamina
   const freeFirstImage = account.isOpus && allowance && area <= 1_048_576 && effectiveSteps <= 28
   const smea = params.mode === 'generate' && !v5 && !v4 && params.autoSmea
+  const smeaMultiplier = smea ? (params.smeaDyn ? 1.4 : 1.2) : 1
   const strength = params.mode === 'generate' ? 1 : params.strength
 
   const rawBase = 2.951823174884865e-6 * area + 5.753298233447344e-7 * area * (medium ? 23 : effectiveSteps)
   const modelBase = medium ? rawBase / 1.75 : Math.ceil(rawBase)
-  const perImageAnlas = Math.max(2, Math.ceil(modelBase * (smea ? 1.2 : 1) * (v5 ? 1.5 : 1) * strength))
+  const perImageAnlas = Math.max(2, Math.ceil(modelBase * smeaMultiplier * (v5 ? 1.5 : 1) * strength))
   const baseAnlas = perImageAnlas * Math.max(0, params.nSamples - (freeFirstImage ? 1 : 0))
 
   const referenceAnlas = (director * 5 + (vibes > 0 ? Math.max(0, vibes - 4) * 2 : 0)) * params.nSamples
