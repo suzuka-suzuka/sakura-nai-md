@@ -6,6 +6,16 @@ hero:
   text: NovelAI 绘图与小说文档中心
   tagline: 原版 V5 / V4.5 绘图 · 独立小说月卡 · 官网同价点数 · 分类报错排障与完整 API 文档
 features:
+  - icon: 📋
+    title: 套餐权益与计费规则
+    details: 一表看清各档绘图与小说套餐的有效天数、附带点数、V4.5 无限小图、V5 体力档位与恢复规则及选型建议。
+    link: /guide/plans
+    linkText: 查看套餐权益
+  - icon: 🔑
+    title: 兑换密钥与自助找回
+    details: 一步步教你将 CDK- 兑换码换为 skr_ 密钥，设置找回口令、本机防丢留存以及随时自助查余额与到期时间。
+    link: /guide/redeem
+    linkText: 查看兑换教程
   - icon: 🎨
     title: 绘图接入（网页 / 客户端 / 酒馆）
     details: 覆盖星绘网页直连、Aaalice、Auto-NovelAI-Refactor 及酒馆 SillyTavern（柏宝绘 / 小白X / 智绘姬）完整图文步骤。

@@ -18,7 +18,8 @@ export default defineConfig({
   themeConfig: {
     siteTitle: '🌸 星绘补给站',
     nav: [
-      { text: '快速开始', link: '/guide/redeem', activeMatch: '^/guide/' },
+      { text: '兑换密钥', link: '/guide/redeem', activeMatch: '^/guide/(redeem|faq)' },
+      { text: '套餐权益', link: '/guide/plans', activeMatch: '^/guide/plans' },
       { text: '绘图接入', link: '/drawing/', activeMatch: '^/drawing/' },
       { text: '小说接入', link: '/novel/', activeMatch: '^/novel/' },
       { text: '功能与计费', link: '/features/', activeMatch: '^/features/' },
@@ -30,6 +31,7 @@ export default defineConfig({
         items: [
           { text: '🔑 密钥兑换页', link: 'https://redeem.tenshimomone.com/' },
           { text: '🎨 星绘在线画图', link: 'https://nai.tenshimomone.com/' },
+          { text: '📋 套餐权益一览', link: '/guide/plans' },
         ],
       },
     ],
@@ -38,7 +40,8 @@ export default defineConfig({
         {
           text: '快速开始与套餐',
           items: [
-            { text: '兑换密钥与套餐权益', link: '/guide/redeem' },
+            { text: '兑换密钥教程', link: '/guide/redeem' },
+            { text: '套餐权益与计费规则', link: '/guide/plans' },
             { text: '新手常见问答', link: '/guide/faq' },
           ],
         },

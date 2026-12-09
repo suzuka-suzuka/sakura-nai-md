@@ -99,6 +99,25 @@ const errors: ErrorItem[] = [
     ],
   },
   {
+    id: 'quota-402-tavern',
+    category: 'quota',
+    categoryLabel: '额度与体力',
+    status: 'HTTP 402',
+    title: '酒馆提示「402 无有效订阅」（实为点数或 V5 体力不足，并非订阅失效）',
+    samples: ['402 无有效订阅', '无有效订阅', 'No active subscription', '酒馆 402', '订阅无效'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '酒馆（SillyTavern）及柏宝绘、小白X、智绘姬等画图插件收到 HTTP 402 时，会直接统一显示「402 无有效订阅」，不会展示中转返回的真实中文原因，极易让人误以为密钥或套餐失效。',
+      '最常见原因是无点数套餐（如 V4.5 无限小图、4 人 Opus 无点版、1 天体验卡）或点数用尽后，开启了需要扣点的「精准参考」或「Vibe」功能。',
+      '也可能是分辨率超过小图上限（> 1,048,576 像素）、步数 > 28、单次批量 > 1，或当前套餐无 V5 体力却选了 V5 模型。',
+    ],
+    fixes: [
+      '密钥和套餐本身并未失效！请先在酒馆画图插件中关闭「精准参考（角色参考）」和「Vibe（画风参考）」。',
+      '核对出图参数：尺寸保持 832×1216 或 1024×1024、步数 ≤ 28、单次 1 张；「V4.5 无限小图」月卡务必选择 V4.5 模型。',
+      '如需在酒馆使用精准参考或 Vibe，需选用带点数（Anlas）余额的套餐；也可在兑换页「找回密钥 / 查余额」核对当前剩余点数与 V5 体力。',
+    ],
+  },
+  {
     id: 'quota-402-v45',
     category: 'quota',
     categoryLabel: '额度与体力',
@@ -382,7 +401,7 @@ const filtered = computed(() => {
         v-model="query"
         type="search"
         class="sk-err-search"
-        placeholder="🔎 输入报错关键词或状态码快速过滤，如：402、429、Vibe、精准参考、KEY_EXPIRED、Failed to fetch..."
+        placeholder="🔎 输入报错关键词或状态码快速过滤，如：402、无有效订阅、429、Vibe、精准参考、KEY_EXPIRED、Failed to fetch..."
       />
       <div class="sk-err-cats">
         <button
