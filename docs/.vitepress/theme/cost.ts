@@ -137,10 +137,9 @@ export function estimateGenerationCost(params: GenerationParams, account: Accoun
   }
 }
 
-export function estimateUpscaleCost(width: number, height: number, isOpus: boolean): number | null {
+export function estimateUpscaleCost(width: number, height: number): number | null {
   const area = width * height
   if (!Number.isFinite(area) || area <= 0 || area > 3_145_728) return null
-  if (isOpus && area <= 640 * 640) return 0
   return area <= 1_048_576 ? 1 : area <= 1_747_627 ? 2 : area <= 2_446_678 ? 3 : 4
 }
 

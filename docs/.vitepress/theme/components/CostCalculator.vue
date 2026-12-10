@@ -117,7 +117,7 @@ const genResult = computed(() =>
   )
 )
 
-const upscaleResult = computed(() => estimateUpscaleCost(Number(toolW.value) || 0, Number(toolH.value) || 0, accountProfile.value.isOpus))
+const upscaleResult = computed(() => estimateUpscaleCost(Number(toolW.value) || 0, Number(toolH.value) || 0))
 const augmentResult = computed(() =>
   estimateAugmentCost(Number(toolW.value) || 0, Number(toolH.value) || 0, augmentType.value === 'bg-removal', accountProfile.value.isOpus)
 )
@@ -307,7 +307,7 @@ const extraTip = computed(() => {
           </div>
         </div>
         <p class="sk-calc-tip">
-          Opus 会员在输入面积 ≤ <code>640×640</code>（409,600 像素）时独立放大免费；其余按面积档位收取 1～4 Anlas（最高输入 3,145,728 像素）。
+          独立放大（<code>/ai/upscale</code>）对所有套餐等级（含 Opus 会员）均按原图像素面积收取 1～4 Anlas（≤ 1,048,576 像素每次 1 点，最高支持输入 3,145,728 像素）；不消耗 V5 体力，无点数套餐不可使用。
         </p>
       </div>
     </template>

@@ -107,7 +107,7 @@ Content-Type: application/json (或 multipart/form-data)
 ```
 
 - `model` 必须为 `nai-diffusion-5-curated`。
-- 输入图片最大支持 `3,145,728` 像素；按读取到的图片实际尺寸计费（Opus 会员 `≤ 640×640` 免费，其余 1～4 Anlas）。
+- 输入图片最大支持 `3,145,728` 像素；所有等级（含 Opus 会员）均按读取到的图片实际像素面积收取 1～4 Anlas（`≤ 1,048,576` 像素为 1 Anlas，不消耗 V5 体力）。
 
 ```json
 {
