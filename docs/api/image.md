@@ -37,17 +37,17 @@
 ### 3. 核心参数约束
 
 - `action`：必须为 `"generate"`、`"img2img"` 或 `"infill"`。
-- `parameters.width` / `height`：均为 `64` 的倍数，范围 `64 ~ 2048`，且 `width × height ≤ 3,145,728`。
+- `parameters.width` / `height`：均为 `64` 的正整数倍（最小 `64`），且 `width × height ≤ 3,145,728`（单边不再硬限 `2048`，例如普通增强可提交 `1024×3072`）。
 - `parameters.steps`：`1 ~ 50`（使用 `nai-diffusion-5-full-medium` 时自动锁定为 `14` 步与 `k_euler_ancestral`、Guidance Rescale `0`，并使用官方 Heavy 负向预设）。
 - `parameters.n_samples`：`1 ~ 8`。
 - 单张基础消耗上限：`≤ 140 Anlas`。
 - **互斥与禁用项**：
   - 不支持生图内嵌 `parameters.upscale`（请改用独立 `/ai/upscale`）；
-  - `parameters.sm_dyn: true`（动态 SMEA，计费倍率 ×1.4；普通 SMEA `sm: true` 为 ×1.2）：仅支持 V3 / Furry V3（`nai-diffusion-3`、`nai-diffusion-furry-3`）的 `generate` 文生图，须同时开启 `parameters.sm: true`，且不支持 `ddim` / `ddim_v3` 采样器（Opus 会员小图仍减免首张）；
-  - 精准参考（`director_reference_images`）仅支持 V4.5 / V5 的 `generate` 与 `img2img`；
-  - Vibe（`reference_image_multiple`）不支持 V5 及 `infill`；
+  - `parameters.sm_dyn: true`（动态 SMEA）：仅支持 V3 / Furry V3（`nai-diffusion-3`、`nai-diffusion-furry-3`）的 `generate`、`img2img` 与 `infill`，须同时开启 `parameters.sm: true`，且不支持 `ddim` / `ddim_v3` 采样器；**仅文生图 `generate` 按 SMEA（×1.2）/ DYN（×1.4）加价**，图生图与重绘不加价（Opus 会员小图仍减免首张）；
+  - 精准参考（`director_reference_images`）：支持 **V4.5**（`generate`、`img2img`、`infill`）以及 **V5 Full High / V5 Curated**（仅 `generate`、`img2img`，V5 重绘不支持）；**V5 Full Medium 不支持精准参考**（携带会在本地返回 `HTTP 400`）；
+  - Vibe（`reference_image_multiple`）：不支持 V5；局部重绘（`infill`）的 Vibe 仅支持 V3 / Furry V3（不另收费，V4 / V4.5 重绘不支持）；
   - 精准参考与 Vibe **不可同时出现**；
-  - `upscaled_enhance: true`（V5 Max 增强）仅支持 V5 的 `img2img`；
+  - `upscaled_enhance: true`（V5 Max 增强）：仅支持 V5 的 `img2img`，请求保留原图尺寸，计费与 Opus 免费规格判断按官网「计费尺寸」计算（原图宽高按 16 向下取整后 ×2，超 3,145,728 px 等比缩回并按 32 取整；计费尺寸 ≤ 1,048,576 px 且步数 ≤ 28 时仍享会员体力/免费规格）；
   - `skip_cfg_above_sigma`（Variety+）不支持 V5；
   - `infill` 必须提供 `mask` 且原图与蒙版实际尺寸须与 `width × height` 完全一致。
 
@@ -128,8 +128,8 @@ Content-Type: application/json (或 multipart/form-data)
 ```
 
 - `req_type` 支持：`"lineart"`、`"sketch"`、`"bg-removal"`、`"declutter"`、`"colorize"`、`"emotion"`。
-- `width` / `height` 必须与实际图片尺寸完全一致，且 `width × height ≤ 3,145,728`。
-- 除 `bg-removal` 必扣点数外，其余 5 项在 Opus 会员 `≤ 1,048,576` 像素时免费。
+- `width` / `height` 必须与实际图片尺寸完全一致，范围 `64 ~ 4096`，且 `width × height ≤ 3,145,728`。
+- 计费面积对齐官网规则（不足 `1,048,576` 像素先等比放大并向下取整）；除 `bg-removal` 必扣点数外，其余 5 项在 Opus 会员 `≤ 1,048,576` 像素时免费。
 
 ---
 

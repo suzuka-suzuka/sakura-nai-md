@@ -63,7 +63,7 @@ const isV5 = computed(() => isV5Model(model.value))
 const isV4 = computed(() => isV4Model(model.value))
 const isV3 = computed(() => isV3Model(model.value))
 const canSmea = computed(() => isV3.value && mode.value === 'generate')
-const canDirector = computed(() => mode.value !== 'infill' && (isV5.value || isV45Model(model.value)))
+const canDirector = computed(() => isV45Model(model.value) || (isV5.value && !isMed.value && mode.value !== 'infill'))
 const canVibe = computed(() => mode.value !== 'infill' && isV4.value)
 const canMaxEnhance = computed(() => isV5.value && mode.value === 'img2img')
 
@@ -169,7 +169,7 @@ const extraTip = computed(() => {
           <span>选择模型</span>
           <select v-model="model">
             <option value="nai-diffusion-5-full">V5 Full 标准模式（1 体力/张）</option>
-            <option value="nai-diffusion-5-full-medium">V5 Full Medium 节约模式（14步 · 0.5 体力/张）</option>
+            <option value="nai-diffusion-5-full-medium">V5 Full Medium 节约模式（14步 · 0.5 体力/张 · 不支持精准参考）</option>
             <option value="nai-diffusion-5-curated">V5 Curated（1 体力/张）</option>
             <option value="nai-diffusion-4-5-full">V4.5 Full（会员小图无限免点）</option>
             <option value="nai-diffusion-4-5-curated">V4.5 Curated（会员小图无限免点）</option>
@@ -197,11 +197,11 @@ const extraTip = computed(() => {
         <div class="sk-field-pair">
           <label class="sk-field">
             <span>宽 (Width)</span>
-            <input v-model.number="width" type="number" step="64" min="64" max="2048" @input="preset = 'custom'" />
+            <input v-model.number="width" type="number" step="64" min="64" @input="preset = 'custom'" />
           </label>
           <label class="sk-field">
             <span>高 (Height)</span>
-            <input v-model.number="height" type="number" step="64" min="64" max="2048" @input="preset = 'custom'" />
+            <input v-model.number="height" type="number" step="64" min="64" @input="preset = 'custom'" />
           </label>
         </div>
 
@@ -221,7 +221,7 @@ const extraTip = computed(() => {
         </label>
 
         <label v-if="canSmea" class="sk-field">
-          <span>V3 SMEA 模式（仅 V3 文生图可用 · 不支持 DDIM）</span>
+          <span>V3 SMEA 模式（仅 V3 文生图按倍率加价，图生图/重绘不加价 · 不支持 DDIM）</span>
           <select v-model="smeaMode">
             <option value="off">关闭 SMEA（×1.0）</option>
             <option value="smea">普通 SMEA（sm: true · ×1.2）</option>
@@ -233,7 +233,7 @@ const extraTip = computed(() => {
           <span>V5 Max 增强（<code>upscaled_enhance: true</code>）</span>
           <div class="sk-check-wrap">
             <input v-model="upscaledEnhance" type="checkbox" />
-            <span>启用（等比扩至约 3.1MP 输出，超小图上限必扣点）</span>
+            <span>启用（按官网计费尺寸核算：放大 2× 封顶 3.1MP；计费尺寸 ≤ 1MP 且 ≤ 28 步仍可走会员体力）</span>
           </div>
         </label>
 
@@ -266,7 +266,9 @@ const extraTip = computed(() => {
           </div>
           <div class="sk-metric">
             <span class="sk-metric-label">计费尺寸 / 总像素</span>
-            <span class="sk-metric-val">{{ genResult.billedWidth }}×{{ genResult.billedHeight }}（{{ genResult.billedArea.toLocaleString() }} px）</span>
+            <span class="sk-metric-val">
+              {{ genResult.billedArea > 0 ? `${genResult.billedWidth}×${genResult.billedHeight}（${genResult.billedArea.toLocaleString()} px）` : '无法计算' }}
+            </span>
           </div>
         </div>
 
@@ -288,11 +290,11 @@ const extraTip = computed(() => {
       <div class="sk-calc-grid">
         <label class="sk-field">
           <span>原图宽度 (Width)</span>
-          <input v-model.number="toolW" type="number" min="64" max="2048" step="64" />
+          <input v-model.number="toolW" type="number" min="64" step="64" />
         </label>
         <label class="sk-field">
           <span>原图高度 (Height)</span>
-          <input v-model.number="toolH" type="number" min="64" max="2048" step="64" />
+          <input v-model.number="toolH" type="number" min="64" step="64" />
         </label>
       </div>
       <div class="sk-result-box">
@@ -325,11 +327,11 @@ const extraTip = computed(() => {
         <div class="sk-field-pair">
           <label class="sk-field">
             <span>原图宽度</span>
-            <input v-model.number="toolW" type="number" min="64" max="2048" step="64" />
+            <input v-model.number="toolW" type="number" min="64" max="4096" step="64" />
           </label>
           <label class="sk-field">
             <span>原图高度</span>
-            <input v-model.number="toolH" type="number" min="64" max="2048" step="64" />
+            <input v-model.number="toolH" type="number" min="64" max="4096" step="64" />
           </label>
         </div>
       </div>
@@ -337,7 +339,7 @@ const extraTip = computed(() => {
         <div class="sk-result-metrics">
           <div class="sk-metric">
             <span class="sk-metric-label">图像工具预计消耗</span>
-            <span class="sk-metric-val primary">{{ augmentResult === null ? '尺寸超出上限' : `${augmentResult} 点` }}</span>
+            <span class="sk-metric-val primary">{{ augmentResult === null ? '尺寸无效或超出上限' : `${augmentResult} 点` }}</span>
           </div>
           <div class="sk-metric">
             <span class="sk-metric-label">输入总像素</span>
@@ -345,7 +347,7 @@ const extraTip = computed(() => {
           </div>
         </div>
         <p class="sk-calc-tip">
-          除去除背景（<code>bg-removal</code>）外，Opus 会员对 ≤ 1,048,576 像素（1MP）的图片使用线稿/草图/上色/去杂/表情工具均免费；超过 1MP 或非 Opus 按官网公式计费。
+          宽高须在 64～4096 且总面积 ≤ 3,145,728 像素（不足 1MP 按官网规则等比放大至 1MP 后取整计价）。除去除背景（<code>bg-removal</code>）外，Opus 会员对 ≤ 1,048,576 像素（1MP）的图片使用线稿/草图/上色/去杂/表情工具均免费；超过 1MP 或非 Opus 按官网公式计费。
         </p>
       </div>
     </template>
