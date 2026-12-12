@@ -39,14 +39,7 @@ Authorization: Bearer skr_...
     "available": 2000,
     "unit": "Anlas",
     "billing": "local",
-    "usageSource": "local",
-    "stamina": {
-      "capacityPercent": 25,
-      "availableImages": 280,
-      "availableImagesExact": 280,
-      "capacityImages": 280,
-      "dailyImages": 40
-    }
+    "usageSource": "local"
   }
 }
 ```
@@ -58,11 +51,11 @@ Authorization: Bearer skr_...
 | `tier` | `3` 表示会员（Opus 权益，享受小图免费/V5 体力）；`1` 表示普通点数档（非 Opus） |
 | `expiresAt` | 密钥到期时间戳（**秒**）；永久密钥省略该字段 |
 | `trainingStepsLeft.fixedTrainingStepsLeft` | 当前可用 Anlas 点数余额 |
-| `usage.percent` | 当前 V5 体力百分比（剩余不足 1 张时返回 `0`，达到 1 张时向上取整） |
-| `relay.expiresAt` | 密钥到期时间戳（**毫秒**） |
-| `relay.stamina.availableImagesExact` | 精确可用 V5 体力张数（支持 `0.5` 等小数，方便准确判断 V5 Medium 节约模式剩余次数） |
-| `relay.stamina.availableImages` | 向下取整的可用 V5 体力张数 |
-| `relay.stamina.capacityImages` / `dailyImages` | 体力槽上限张数 / 每 24 小时恢复张数 |
+| `usage.percent` | 当前 V5 体力百分比（对外体力仅通过官方 `usage` 字段返回；剩余不足 1 张标准体力时返回 `0`，达到 1 张时向上取整） |
+| `usage.isNegative` | 当前是否不足 1 张标准 V5 体力（不足时为 `true`；若仍余 `0.5` 张，依然可生成 1 张 V5 Medium 节约模式小图） |
+| `relay.expiresAt` | 密钥到期时间戳（**毫秒**；永久密钥为 `null`） |
+| `relay.balance` / `reserved` / `available` | Anlas 总余额 / 当前并发预留 / 当前可用余额 |
+| `relay.usageSource` | 体力来源：会员为 `"local"`，普通点数档为 `"none"`（不再返回 `relay.stamina`） |
 
 ---
 
