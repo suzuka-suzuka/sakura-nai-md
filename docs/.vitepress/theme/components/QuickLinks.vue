@@ -49,6 +49,7 @@ async function copy(text: string) {
           <div class="sk-step-actions">
             <a href="https://nai.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-green">🎨 打开网页直接画图 ↗</a>
             <a href="/drawing/web" class="sk-pill">🌐 网页教程</a>
+            <a href="/drawing/esora" class="sk-pill">✨ Esora 客户端 (Win/安卓)</a>
             <a href="/drawing/aaalice" class="sk-pill">💻 Aaalice 客户端</a>
             <a href="/drawing/anr" class="sk-pill">🧰 ANR 批量工作台</a>
             <a href="/drawing/sillytavern" class="sk-pill">🍺 酒馆配图</a>

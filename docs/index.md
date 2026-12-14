@@ -18,7 +18,7 @@ features:
     linkText: 查看兑换教程
   - icon: 🎨
     title: 绘图接入（网页 / 客户端 / 酒馆）
-    details: 覆盖星绘网页直连、Aaalice、Auto-NovelAI-Refactor 及酒馆 SillyTavern（柏宝绘 / 小白X / 智绘姬）完整图文步骤。
+    details: 覆盖星绘网页直连、絵空 Esora（Win/安卓）、Aaalice、Auto-NovelAI-Refactor 及酒馆 SillyTavern（柏宝绘 / 小白X / 智绘姬）完整教程。
     link: /drawing/
     linkText: 查看绘图接入
   - icon: 📖
