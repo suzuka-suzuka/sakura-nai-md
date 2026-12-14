@@ -82,6 +82,26 @@ const errors: ErrorItem[] = [
     ],
   },
   {
+    id: 'auth-403-restricted',
+    category: 'auth',
+    categoryLabel: '鉴权与密钥',
+    status: 'HTTP 403',
+    title: '触发防滥用风控，免费调用权限被暂时禁用（USAGE_RESTRICTED）',
+    samples: [
+      'USAGE_RESTRICTED',
+      '系统检测到您的密钥存在异常调用行为，涉嫌使用自动化脚本或滥用服务，已触发风控保护机制。当前密钥的免费调用权限已被暂时禁用，请停止异常调用行为。',
+    ],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '为保障共享服务稳定，系统对免费调用（如免点小图、免费图像工具及小说文本生成）启用了防滥用风控保护机制。',
+      '当密钥出现疑似自动化脚本刷量、异常高频调用或滥用免费额度等行为时，会暂时禁用该密钥的免费调用权限（不影响正常的扣点或 V5 体力调用）。',
+    ],
+    fixes: [
+      '请立即停止自动化脚本、无人值守高频轮询或异常并发调用行为。',
+      '正常个人使用不会触发风控；若确认正常使用却误触发，请携带报错截图与响应头 X-Request-Id 私信客服核查。',
+    ],
+  },
+  {
     id: 'auth-403-cors',
     category: 'auth',
     categoryLabel: '鉴权与密钥',
@@ -292,7 +312,7 @@ const errors: ErrorItem[] = [
     categoryLabel: '限流与取消',
     status: 'HTTP 429',
     title: '请求过于频繁或触发限流',
-    samples: ['上游限流，请稍后重试（未扣点数）', '小说上游限流，请稍后重试', 'Concurrent generation is locked'],
+    samples: ['上游限流，未扣点数', '小说上游限流，请稍后重试', 'Concurrent generation is locked'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '高峰期并发请求过多，触发了频率限制。',
@@ -333,6 +353,23 @@ const errors: ErrorItem[] = [
     fixes: [
       '系统会自动校验结果完整性，缺图或中断均判定为失败且绝不扣除点数与体力。',
       '直接重新点击生成即可；如持续出现请稍候几分钟再试。',
+    ],
+  },
+  {
+    id: 'net-503-novelai',
+    category: 'network',
+    categoryLabel: '网络与服务异常',
+    status: 'HTTP 503',
+    title: 'NovelAI 官方服务维护或临时故障（NOVELAI_UNAVAILABLE）',
+    samples: ['NOVELAI_UNAVAILABLE', 'NovelAI 官方服务当前不可用，可能正在维护或出现故障'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '这是 NovelAI 官方服务本身正在维护、宕机或出现波动，并非本站中转故障，也不是你的密钥或套餐失效。',
+      '绘图与小说接口分别判断官方服务状态，可能出现仅其中一侧暂时不可用的情况。',
+    ],
+    fixes: [
+      '本次失败完全不扣点数与 V5 体力，无需更换密钥或反复重配客户端。',
+      '等待 NovelAI 官方服务恢复后中转会自动恢复可用，请稍等几分钟再试或留意官方维护公告。',
     ],
   },
   {
@@ -395,7 +432,7 @@ const filtered = computed(() => {
     <div class="sk-safe-banner">
       <div class="sk-safe-title">🛡️ 扣费安心保障：以下所有失败情况均「100% 不扣点数、不扣 V5 体力」</div>
       <p>
-        包括 <strong>400 参数拒绝</strong>、<strong>401/403 鉴权失败</strong>、<strong>402 余额/体力不足</strong>、<strong>409 重复提交</strong>、<strong>429 限流</strong>、<strong>502 缺图/断流</strong>、<strong>503 服务繁忙或维护</strong>，以及<strong>排队等待期间主动取消</strong>。系统只有在确认完整生成结果后才会结算。
+        包括 <strong>400 参数拒绝</strong>、<strong>401/403 鉴权或风控拒绝</strong>、<strong>402 余额/体力不足</strong>、<strong>409 重复提交</strong>、<strong>429 限流</strong>、<strong>502 缺图/断流</strong>、<strong>503 服务繁忙或维护</strong>，以及<strong>排队等待期间主动取消</strong>。系统只有在确认完整生成结果后才会结算。
       </p>
     </div>
 

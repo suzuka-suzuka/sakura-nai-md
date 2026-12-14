@@ -51,7 +51,7 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
   "statusCode": 402,
   "message": "Anlas 不足：超出免费范围（需 5，可用 0）",
   "error": "Anlas 不足：超出免费范围（需 5，可用 0）",
-  "code": "可选错误码（如 KEY_EXPIRED / UPSTREAM_STAMINA_UNAVAILABLE）",
+  "code": "可选错误码（如 KEY_EXPIRED / UPSTREAM_STAMINA_UNAVAILABLE / USAGE_RESTRICTED / NOVELAI_UNAVAILABLE）",
   "requestId": "a1b2c3d4e5f6g7h8i9"
 }
 ```
