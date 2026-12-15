@@ -27,7 +27,7 @@
 - 小说月卡不限总次数。为降低脚本连续生成导致 NovelAI 封号的风险，本站会在单个周期内免费用量很高时逐级拉长生成间隔。自密钥创建起每满 24 小时恢复正常频率。
 - 提前提交会收到 `429 GENERATION_RATE_LIMITED`，不计次、不延长冷却。若提示「上游限流」，则是 NovelAI 暂时限流。请关闭自动重试，按 `Retry-After` 指定的秒数等待后重试。
 
-[查看软限制说明和 NovelAI 官方原推](/guide/plans#rate-limit)
+[查看软限制说明和 NovelAI 官方原推](/guide/faq#rate-limit)
 :::
 
 ::: tip 3. 网络环境与接入路线

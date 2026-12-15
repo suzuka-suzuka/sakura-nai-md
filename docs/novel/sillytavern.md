@@ -50,6 +50,6 @@
 
 - **连接时报 `403 此接口需要小说专用密钥`**：说明填成了绘图密钥，请换回小说月卡兑换出的 `skr_` 密钥。
 - **报 `400 小说请求参数无效或内容过长`**：检查模型名称是否拼写正确，或将酒馆的「最大上下文长度（Context Size）」调至 **8192** 及以内。
-- **报 `429`**：`GENERATION_RATE_LIMITED` 是本站为降低自动化滥用导致 NovelAI 封号的风险而设置的免费生成软限制。若提示「上游限流」，则是 NovelAI 暂时限流。请停止自动重试，按提示或 `Retry-After` 指定的秒数等待后重试。[查看软限制说明和 NovelAI 官方原推](/guide/plans#rate-limit)
+- **报 `429`**：`GENERATION_RATE_LIMITED` 是本站为降低自动化滥用导致 NovelAI 封号的风险而设置的免费生成软限制。若提示「上游限流」，则是 NovelAI 暂时限流。请停止自动重试，按提示或 `Retry-After` 指定的秒数等待后重试。[查看软限制说明和 NovelAI 官方原推](/guide/faq#rate-limit)
 
 需要完整请求体与 `curl` 示例的开发者，可查阅 [小说文本 API 文档](/api/text)。
