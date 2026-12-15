@@ -58,6 +58,9 @@ async function copy(text: string) {
           </div>
         </div>
       </div>
+      <div class="sk-net-notice">
+        <span>🌐 <strong>网络环境建议：</strong>使用本站服务（兑换页、画图网页、客户端及酒馆/小说接口）<strong>最好配备并开启稳定的「魔法 / 梯子（科学上网）」</strong>，否则可能会出现生图慢、连接超时或无法连接的情况。</span>
+      </div>
     </div>
 
     <div class="sk-quick-grid">
@@ -76,7 +79,7 @@ async function copy(text: string) {
       <div class="sk-quick-card">
         <div class="sk-quick-top">
           <span>② 网页在线画图</span>
-          <span class="sk-badge sk-badge-green">免安装直连</span>
+          <span class="sk-badge sk-badge-green">免安装即用</span>
         </div>
         <div class="sk-quick-val">https://nai.tenshimomone.com/</div>
         <div class="sk-quick-btns">
@@ -213,6 +216,17 @@ async function copy(text: string) {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
+}
+
+.sk-net-notice {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--sakura-amber-soft, rgba(245, 158, 11, 0.1));
+  border: 1px solid var(--sakura-border-strong);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-1);
 }
 
 .sk-quick-grid {

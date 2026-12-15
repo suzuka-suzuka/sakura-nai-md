@@ -8,7 +8,7 @@ hero:
 features:
   - icon: 📋
     title: 套餐权益与计费规则
-    details: 一表看清各档绘图与小说套餐的有效天数、附带点数、V4.5 无限小图、V5 体力档位与恢复规则及选型建议。
+    details: 一表看清各档绘图与小说套餐的有效天数、附带点数、V4.5 高额小图、V5 体力档位与恢复规则及选型建议。
     link: /guide/plans
     linkText: 查看套餐权益
   - icon: 🔑
@@ -18,12 +18,12 @@ features:
     linkText: 查看兑换教程
   - icon: 🎨
     title: 绘图接入（网页 / 客户端 / 酒馆）
-    details: 覆盖星绘网页直连、絵空 Esora（Win/安卓）、Aaalice、Auto-NovelAI-Refactor 及酒馆 SillyTavern（柏宝绘 / 小白X / 智绘姬）完整教程。
+    details: 覆盖星绘在线网页、絵空 Esora（Win/安卓）、Aaalice、Auto-NovelAI-Refactor 及酒馆 SillyTavern（柏宝绘 / 小白X / 智绘姬）完整教程。
     link: /drawing/
     linkText: 查看绘图接入
   - icon: 📖
     title: 小说月卡与写作接入
-    details: 30 天不限次独立小说密钥，支持酒馆等 OpenAI 兼容客户端（/v1）及原生写作接口，不消耗点数与 V5 体力。
+    details: 30 天畅玩独立小说密钥，支持酒馆等 OpenAI 兼容客户端（/v1）及原生写作接口，不消耗点数与 V5 体力。
     link: /novel/
     linkText: 查看小说接入
   - icon: 🧮
@@ -43,7 +43,7 @@ features:
     linkText: 查阅接口文档
   - icon: 💬
     title: 新手常见问答 FAQ
-    details: 解答原版画质、独立额度与隐私、余量查看、国内直连及各档套餐对号入座选型指南。
+    details: 解答原版画质、独立额度与隐私、余量查看、网络环境建议（梯子）及各档套餐对号入座选型指南。
     link: /guide/faq
     linkText: 查看常见问题
 ---

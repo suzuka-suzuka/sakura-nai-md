@@ -6,6 +6,10 @@
 套餐对比表、V5 体力恢复规则与选型指南已单独整理至 👉 **[套餐权益与计费规则](/guide/plans)**，点击即可直达。
 :::
 
+::: warning 🌐 网络环境建议（强烈建议开梯子）
+使用本站服务（包括打开兑换页、在线画图网页以及各客户端/酒馆/小说接口）**最好具备并开启稳定的「魔法 / 梯子（科学上网）」**，否则可能会出现网页打不开、生图慢或无法连接的情况。
+:::
+
 ## 一、兑换步骤（必做）
 
 1. 复制付款后获得的 `CDK-` 开头兑换码。
@@ -23,6 +27,6 @@
 ## 二、常用快捷地址
 
 <CopyBox label="密钥兑换页" text="https://redeem.tenshimomone.com/" href="https://redeem.tenshimomone.com/" linkText="↗ 打开兑换页" buttonText="📋 复制" />
-<CopyBox label="星绘在线画图网页（免安装直连）" text="https://nai.tenshimomone.com/" href="https://nai.tenshimomone.com/" linkText="↗ 打开画图网页" buttonText="📋 复制" />
+<CopyBox label="星绘在线画图网页（免安装即用）" text="https://nai.tenshimomone.com/" href="https://nai.tenshimomone.com/" linkText="↗ 打开画图网页" buttonText="📋 复制" />
 <CopyBox label="第三方客户端接口地址（绘图 / 原生小说）" text="https://relay.tenshimomone.com/" buttonText="📋 复制根地址" />
 <CopyBox label="小说 OpenAI 兼容接口地址（酒馆等）" text="https://relay.tenshimomone.com/v1" buttonText="📋 复制 /v1 地址" />

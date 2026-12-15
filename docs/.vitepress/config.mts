@@ -60,7 +60,7 @@ export default defineConfig({
           text: '绘图接入教程',
           items: [
             { text: '接入方式总览与选型', link: '/drawing/' },
-            { text: '网页直连（最推荐）', link: '/drawing/web' },
+            { text: '在线网页（最推荐）', link: '/drawing/web' },
             { text: '絵空 Esora（Win/安卓推荐）', link: '/drawing/esora' },
             { text: 'Aaalice NAI Launcher', link: '/drawing/aaalice' },
             { text: 'Auto-NovelAI-Refactor', link: '/drawing/anr' },

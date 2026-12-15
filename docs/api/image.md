@@ -86,7 +86,7 @@ Content-Type: application/json (或 multipart/form-data)
 ```
 
 - 仅支持 **V4 / V4.5** 系列模型（`model` 以 `nai-diffusion-4` 开头）。
-- 每次编码固定消耗 **2 Anlas**；编码后的结果可在后续生图中无限复用，不再重复扣编码费。
+- 每次编码固定消耗 **2 Anlas**；编码后的结果可在后续生图中反复复用，不再重复扣编码费。
 
 ```json
 {
