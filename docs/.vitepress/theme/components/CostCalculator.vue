@@ -124,10 +124,10 @@ const augmentResult = computed(() =>
 
 const extraTip = computed(() => {
   if (tier.value === 'opus_v45_only' && (isV5.value || genResult.value.totalAnlas > 0)) {
-    return '⚠️ 「月卡：V4.5 高额小图（无 V5 体力）」不含点数与 V5 体力，此组合会因无可用点数/体力被拒绝。请切换非 V5 模型（如 V4.5 / V4 / V3）并保持小图规格（无附加收费项）。'
+    return '⚠️ 「月卡：V4.5 无限小图（无 V5 体力）」不含点数与 V5 体力，此组合会因无可用点数/体力被拒绝。请切换非 V5 模型（如 V4.5 / V4 / V3）并保持小图规格（无附加收费项）。'
   }
   if (tier.value === 'opus_no_stamina' && isV5.value) {
-    return '💡 V5 体力已耗尽，继续使用 V5 会按官网标准扣点数；如无点数，切回非 V5 模型（V4.5 / V4 / V3）小图即可继续 0 点数高额免点生成。'
+    return '💡 V5 体力已耗尽，继续使用 V5 会按官网标准扣点数；如无点数，切回非 V5 模型（V4.5 / V4 / V3）小图即可继续 0 点数无限免点生成。'
   }
   if (genResult.value.freeFirstImage && genResult.value.referenceAnlas + genResult.value.encodingAnlas > 0) {
     return '💡 基础生图已享受会员免点/体力权益，但精准参考（+5 点/张/参考）或 Vibe 编码/超额附加费仍需消耗点数（无点版套餐无法使用收费附加项）。'
@@ -155,7 +155,7 @@ const extraTip = computed(() => {
         <span>你的套餐状态</span>
         <select v-model="tier">
           <option value="opus_stamina">含 V5 体力 Opus 套餐（1天 / 4人 / 2人 / 独享 · 体力充足）</option>
-          <option value="opus_v45_only">月卡：V4.5 高额小图（无 V5 体力 · 无点数）</option>
+          <option value="opus_v45_only">月卡：V4.5 无限小图（无 V5 体力 · 无点数）</option>
           <option value="opus_no_stamina">Opus 套餐（当日 V5 体力已用完）</option>
           <option value="points_only">纯点数包（100 点 / 2k 点 · 非 Opus）</option>
         </select>
@@ -171,10 +171,10 @@ const extraTip = computed(() => {
             <option value="nai-diffusion-5-full">V5 Full 标准模式（1 体力/张）</option>
             <option value="nai-diffusion-5-full-medium">V5 Full Medium 节约模式（14步 · 0.5 体力/张 · 不支持精准参考）</option>
             <option value="nai-diffusion-5-curated">V5 Curated（1 体力/张）</option>
-            <option value="nai-diffusion-4-5-full">V4.5 Full（会员小图高额免点）</option>
-            <option value="nai-diffusion-4-5-curated">V4.5 Curated（会员小图高额免点）</option>
-            <option value="nai-diffusion-4-full">V4 Full（会员小图高额免点）</option>
-            <option value="nai-diffusion-3">V3 / Furry V3（支持 SMEA / DYN · 会员小图高额免点）</option>
+            <option value="nai-diffusion-4-5-full">V4.5 Full（会员小图无限免点）</option>
+            <option value="nai-diffusion-4-5-curated">V4.5 Curated（会员小图无限免点）</option>
+            <option value="nai-diffusion-4-full">V4 Full（会员小图无限免点）</option>
+            <option value="nai-diffusion-3">V3 / Furry V3（支持 SMEA / DYN · 会员小图无限免点）</option>
           </select>
         </label>
 

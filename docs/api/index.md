@@ -40,7 +40,7 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 | 响应头 | 说明 |
 | --- | --- |
 | `X-Request-Id` | 本次请求的唯一追踪 ID；遇到异常排查时可提供给客服 |
-| `Retry-After` | 返回 `HTTP 429` 时附带的建议重试等待秒数 |
+| `Retry-After` | 返回 `HTTP 429` 时附带的建议重试等待秒数（包含上游限流及免费生成高用量软限制 `GENERATION_RATE_LIMITED`，已通过 CORS 暴露） |
 
 ## 四、统一错误响应格式
 
@@ -51,7 +51,7 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
   "statusCode": 402,
   "message": "Anlas 不足：超出免费范围（需 5，可用 0）",
   "error": "Anlas 不足：超出免费范围（需 5，可用 0）",
-  "code": "可选错误码（如 KEY_EXPIRED / UPSTREAM_STAMINA_UNAVAILABLE / USAGE_RESTRICTED / NOVELAI_UNAVAILABLE）",
+  "code": "可选错误码（如 KEY_EXPIRED / UPSTREAM_STAMINA_UNAVAILABLE / GENERATION_RATE_LIMITED / NOVELAI_UNAVAILABLE）",
   "requestId": "a1b2c3d4e5f6g7h8i9"
 }
 ```

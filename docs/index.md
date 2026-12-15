@@ -8,7 +8,7 @@ hero:
 features:
   - icon: 📋
     title: 套餐权益与计费规则
-    details: 一表看清各档绘图与小说套餐的有效天数、附带点数、V4.5 高额小图、V5 体力档位与恢复规则及选型建议。
+    details: 一表看清各档绘图与小说套餐的有效天数、附带点数、V4.5 无限小图、V5 体力档位与恢复规则及选型建议。
     link: /guide/plans
     linkText: 查看套餐权益
   - icon: 🔑
@@ -23,7 +23,7 @@ features:
     linkText: 查看绘图接入
   - icon: 📖
     title: 小说月卡与写作接入
-    details: 30 天畅玩独立小说密钥，支持酒馆等 OpenAI 兼容客户端（/v1）及原生写作接口，不消耗点数与 V5 体力。
+    details: 30 天无限次数独立小说密钥，支持酒馆等 OpenAI 兼容客户端（/v1）及原生写作接口，不消耗点数与 V5 体力。
     link: /novel/
     linkText: 查看小说接入
   - icon: 🧮

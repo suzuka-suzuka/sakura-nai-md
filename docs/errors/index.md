@@ -1,6 +1,6 @@
 # 报错排障中心
 
-遇到生图慢、无法连接、生图失败、小说连接报错或提示额度不足时，直接在下方输入 **HTTP 状态码**（如 `401`、`402`、`403`、`415`、`429`、`503`）或 **报错关键词**（如 `生图慢`、`无法连接`、`无有效订阅`、`Vibe`、`精准参考`、`KEY_EXPIRED`、`NOVELAI_UNAVAILABLE`、`USAGE_RESTRICTED`、`Failed to fetch`），即可秒查原因与解决方法。
+遇到生图慢、无法连接、生图失败、小说连接报错或提示额度不足时，直接在下方输入 **HTTP 状态码**（如 `401`、`402`、`403`、`415`、`429`、`503`）或 **报错关键词**（如 `生图慢`、`无法连接`、`无有效订阅`、`Vibe`、`精准参考`、`KEY_EXPIRED`、`NOVELAI_UNAVAILABLE`、`GENERATION_RATE_LIMITED`、`Failed to fetch`），即可秒查原因与解决方法。
 
 <ErrorLookup />
 
