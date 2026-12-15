@@ -91,5 +91,5 @@ curl -sS -X POST https://relay.tenshimomone.com/ai/generate \
 4. **错误状态码**：
    - `400`：模型名称无效、参数错误或上下文长度超出模型限制；
    - `403`：密钥过期或误用了绘图密钥；
-   - `429`：上游限流，或高用量触发免费生成公平使用分级软限制（`GENERATION_RATE_LIMITED`）；按 `Retry-After` 响应头指定的秒数等待后重试即可（冷却期内重试不计次也不延长冷却）；
+   - `429`：`GENERATION_RATE_LIMITED` 是本站为降低自动化滥用导致 NovelAI 封号的风险而设置的免费生成软限制。若提示「上游限流」，则是 NovelAI 暂时限流。请停止自动重试，按提示或 `Retry-After` 指定的秒数等待后重试。[查看软限制说明和 NovelAI 官方原推](/guide/plans#rate-limit)
    - `502` / `503`：NovelAI 官方服务维护或故障（`NOVELAI_UNAVAILABLE`）、服务暂时异常或当前模型暂不可用，请稍后重试。

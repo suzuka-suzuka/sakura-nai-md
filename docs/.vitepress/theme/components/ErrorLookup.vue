@@ -291,17 +291,18 @@ const errors: ErrorItem[] = [
     category: 'rate',
     categoryLabel: '限流与取消',
     status: 'HTTP 429',
-    title: '免费生成高用量触发公平使用软限制（GENERATION_RATE_LIMITED）',
+    title: '本站免费生成软限制（GENERATION_RATE_LIMITED）',
     samples: ['GENERATION_RATE_LIMITED', '当前生成频率受限，请在 XX 秒后重试。'],
     chargeNote: '不扣费 / 不计次',
     causes: [
-      '为保障共享服务稳定，免费生成（非 V5 免点小图、免费图像工具、小说文本生成）不限总次数，但当单个周期内累计免费用量较高时，两次免费生成之间的最短间隔会逐级增加。',
-      '你距离上一次免费生成尚未满当前间隔时间就提前提交了新请求（消耗点数或 V5 体力的请求以及查询接口不受此规则影响）。',
+      '使用脚本高频调用 API、长时间无人值守地批量生成，容易触发 NovelAI 风控，严重时账号可能被封。本站设置免费生成软限制，主要是为了降低封号风险。',
+      '本周期累计免费用量较高，两次免费生成的最短间隔已逐级增加。此次提交过早，本站未将请求转发给 NovelAI，收到此错误不代表已被封号。',
+      '仅影响非 V5 免点小图、免费图像工具和小说文本生成。扣点、消耗 V5 体力的请求和查询不受此限制。',
     ],
     fixes: [
-      '按报错提示或响应头 Retry-After 的秒数稍等后重试即可正常继续生成，无需更换密钥。',
+      '请停止脚本跑批和循环重试，按提示或 Retry-After 指定的秒数等待，再重试。',
       '冷却期间的提前重试不会扣费、不会计入用量，也不会延长冷却时间；若生成失败还会自动撤销本次冷却。',
-      '从密钥兑换创建时间起每满 24 小时会自动重置并恢复正常频率（日常手动画图、酒馆聊天与自动配图一般不会触发）。',
+      '自密钥创建起每满 24 小时恢复正常频率。',
     ],
   },
   {
@@ -317,8 +318,7 @@ const errors: ErrorItem[] = [
       '短时间内连点生成或自动配图脚本并发过高。',
     ],
     fixes: [
-      '请按响应头 Retry-After 提示稍等 3～10 秒后再重试，本次完全未扣费。',
-      '批量脚本或酒馆自动配图建议适当加大请求间隔，避免并发堆叠。',
+      '停止循环重试，按 Retry-After 指定的秒数等待后重试。',
     ],
   },
   {
@@ -488,6 +488,10 @@ const filtered = computed(() => {
             <div class="sk-err-sub">解决方法</div>
             <ul>
               <li v-for="f in item.fixes" :key="f">{{ f }}</li>
+              <li v-if="item.id === 'rate-429-soft'">
+                <a href="https://x.com/novelaiofficial/status/2128920798425444491" target="_blank" rel="noopener noreferrer">NovelAI 官方原推</a>
+                · <a href="/assets/novelai-api-policy.jpg" target="_blank" rel="noopener noreferrer">中文翻译截图（节选）</a>
+              </li>
             </ul>
           </div>
         </div>
