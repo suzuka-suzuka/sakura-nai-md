@@ -280,29 +280,10 @@ const errors: ErrorItem[] = [
     samples: ['该请求已受理，请勿重复提交', 'HTTP 409'],
     chargeNote: '不重复扣费',
     causes: [
-      '同一密钥在请求头中重复使用了之前提交过的 Idempotency-Key。',
+      '同一密钥在上一条请求结束后，于请求头中重复使用了之前已受理过的 Idempotency-Key（若上一条请求尚未结束，则会优先返回并发 429）。',
     ],
     fixes: [
       '这是防重复扣费保护机制：每次发起新的生成请求时，请生成新的随机 Idempotency-Key（或不传该请求头）。',
-    ],
-  },
-  {
-    id: 'rate-429-soft',
-    category: 'rate',
-    categoryLabel: '限流与取消',
-    status: 'HTTP 429',
-    title: '本站免费生成软限制（GENERATION_RATE_LIMITED）',
-    samples: ['GENERATION_RATE_LIMITED', '当前生成频率受限，请在 XX 秒后重试。'],
-    chargeNote: '不扣费 / 不计次',
-    causes: [
-      '使用脚本高频调用 API、长时间无人值守地批量生成，容易触发 NovelAI 风控，严重时账号可能被封。本站设置免费生成软限制，主要是为了降低封号风险。',
-      '本周期累计免费用量较高，两次免费生成的最短间隔已逐级增加。此次提交过早，本站未将请求转发给 NovelAI，收到此错误不代表已被封号。',
-      '仅影响非 V5 免点小图、免费图像工具和小说文本生成。扣点、消耗 V5 体力的请求和查询不受此限制。',
-    ],
-    fixes: [
-      '请停止脚本跑批和循环重试，按提示或 Retry-After 指定的秒数等待，再重试。',
-      '冷却期间的提前重试不会扣费、不会计入用量，也不会延长冷却时间；若生成失败还会自动撤销本次冷却。',
-      '自密钥创建起每满 24 小时恢复正常频率。',
     ],
   },
   {
@@ -310,15 +291,18 @@ const errors: ErrorItem[] = [
     category: 'rate',
     categoryLabel: '限流与取消',
     status: 'HTTP 429',
-    title: '上游请求过于频繁或触发并发限流',
-    samples: ['上游限流，未扣点数', '小说上游限流，请稍后重试', 'Concurrent generation is locked'],
+    title: '单密钥并发限制（Concurrent generation is locked）',
+    samples: ['Concurrent generation is locked', '429 Too Many Requests'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
-      '高峰期上游并发请求过多，触发了 NovelAI 官方频率限制。',
-      '短时间内连点生成或自动配图脚本并发过高。',
+      '本站与 NovelAI 官方一样限制并发生成：每枚 skr_ 密钥（绘图与小说均适用）同一时间仅受理 1 个生成请求，上一条未完成时新提交不再排队，直接返回 429 Concurrent generation is locked。',
+      '常见于短时间连续点击、多个标签页/客户端共用同一密钥同时出图，或上一条已发往上游的绘图刚中途断开/刷新仍在结算期间就立刻重试。',
+      '使用脚本高频调用 API、无人值守批量跑图或客户端开启自动循环重试，不仅极易触发 429，还可能违反 NovelAI 服务条款带来封号风险。',
     ],
     fixes: [
-      '停止循环重试，按 Retry-After 指定的秒数等待后重试。',
+      '收到 429 不代表账号被封或密钥失效，且本次失败 100% 不扣点数、不扣 V5 体力（余额、模型列表与标签查询不占用生成名额）。',
+      '请等待上一条生成彻底完成（刚中途断开的绘图任务需多等几秒待结算完成）后再点下一次，不要连点或多端共用同一密钥并发提交。',
+      '停止脚本跑批与自动化批量生成，并关闭客户端的自动循环重试功能。',
     ],
   },
   {
@@ -327,14 +311,14 @@ const errors: ErrorItem[] = [
     categoryLabel: '限流与取消',
     status: 'HTTP 499',
     title: '客户端主动断开或请求超时取消',
-    samples: ['客户端断开连接，请求已取消', '排队请求已取消', 'AbortError'],
+    samples: ['客户端断开连接，请求已取消', '排队请求已取消', '等待请求已取消', 'AbortError'],
     chargeNote: '排队期取消不扣费',
     causes: [
-      '生图或小说请求还在排队等待时，你刷新了页面、点了停止按钮，或客户端设置了过短的超时时间。',
+      '生图或小说请求还在上传或排队时，你刷新了页面、点了停止按钮，或客户端设置了过短的超时时间提前断开了连接。',
     ],
     fixes: [
-      '在排队等待阶段断开连接不会扣除任何点数或体力。',
-      '若请求已经进入实际生成阶段，计费仍以最终是否完整生成为准。建议在客户端把超时时间设在 60 秒以上。',
+      '在转发给上游前的等待/排队阶段断开连接不会扣除任何点数或体力，并会立即释放密钥并发名额。',
+      '若绘图请求已经发往上游，即使客户端中途断开，服务端仍会等待最终结果结算，结算前该密钥仍处于占用状态（立刻重试会收到 429 Concurrent generation is locked）；小说请求则会随客户端断开而取消。建议在客户端把超时时间设在 60 秒以上。',
     ],
   },
   {
@@ -431,7 +415,7 @@ const filtered = computed(() => {
     <div class="sk-safe-banner">
       <div class="sk-safe-title">🛡️ 扣费安心保障：以下所有失败情况均「100% 不扣点数、不扣 V5 体力」</div>
       <p>
-        包括 <strong>400 参数拒绝</strong>、<strong>401/403 鉴权拒绝</strong>、<strong>402 余额/体力不足</strong>、<strong>409 重复提交</strong>、<strong>429 限流/软限制</strong>、<strong>502 缺图/断流</strong>、<strong>503 服务繁忙或维护</strong>，以及<strong>排队等待期间主动取消</strong>。系统只有在确认完整生成结果后才会结算。
+        包括 <strong>400 参数拒绝</strong>、<strong>401/403 鉴权拒绝</strong>、<strong>402 余额/体力不足</strong>、<strong>409 重复提交</strong>、<strong>429 限流/并发限制</strong>、<strong>502 缺图/断流</strong>、<strong>503 服务繁忙或维护</strong>，以及<strong>排队等待期间主动取消</strong>。系统只有在确认完整生成结果后才会结算。
       </p>
     </div>
 
@@ -488,9 +472,10 @@ const filtered = computed(() => {
             <div class="sk-err-sub">解决方法</div>
             <ul>
               <li v-for="f in item.fixes" :key="f">{{ f }}</li>
-              <li v-if="item.id === 'rate-429-soft'">
+              <li v-if="item.id === 'rate-429'">
                 <a href="https://x.com/novelaiofficial/status/2128920798425444491" target="_blank" rel="noopener noreferrer">NovelAI 官方原推</a>
                 · <a href="/assets/novelai-api-policy.jpg" target="_blank" rel="noopener noreferrer">中文翻译截图（节选）</a>
+                · <a href="https://novelai.net/terms" target="_blank" rel="noopener noreferrer">服务条款 9.1.6 / 9.2</a>
               </li>
             </ul>
           </div>

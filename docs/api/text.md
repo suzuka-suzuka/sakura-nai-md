@@ -1,6 +1,6 @@
 # 小说文本生成接口
 
-本页所有接口均需要**小说专用 `skr_` 密钥**（小说月卡兑换所得）。小说接口不消耗任何点数与 V5 体力，每枚小说密钥同一时间执行 1 条生成任务，并发请求按序排队。
+本页所有接口均需要**小说专用 `skr_` 密钥**（小说月卡兑换所得）。小说接口不消耗任何点数与 V5 体力；每枚小说密钥同一时间仅受理 **1 条**生成请求，上一条未结束前并发提交会立即返回 `HTTP 429`（`Concurrent generation is locked`），不再排队；模型列表（`/v1/models`）与订阅查询（`/user/subscription`）不占用生成名额。
 
 ## 一、支持路径一览
 
@@ -91,5 +91,5 @@ curl -sS -X POST https://relay.tenshimomone.com/ai/generate \
 4. **错误状态码**：
    - `400`：模型名称无效、参数错误或上下文长度超出模型限制；
    - `403`：密钥过期或误用了绘图密钥；
-   - `429`：`GENERATION_RATE_LIMITED` 是本站为降低自动化滥用导致 NovelAI 封号的风险而设置的免费生成软限制。若提示「上游限流」，则是 NovelAI 暂时限流。请停止自动重试，按提示或 `Retry-After` 指定的秒数等待后重试。[查看软限制说明和 NovelAI 官方原推](/guide/faq#rate-limit)
+   - `429`：表示当前密钥上一条小说生成尚未结束（`Concurrent generation is locked`，并发提交不再排队直接拒绝且不附带 `Retry-After`），不代表封号、不计费。请等待当前生成完成后再提交，关闭自动重试并切勿使用脚本自动化跑批。[查看自动化规定与 429 说明](/guide/faq#rate-limit)
    - `502` / `503`：NovelAI 官方服务维护或故障（`NOVELAI_UNAVAILABLE`）、服务暂时异常或当前模型暂不可用，请稍后重试。

@@ -9,6 +9,7 @@
 
 - 接口协议基于 NovelAI 官方接口规范（参考 [NovelAI API Docs ↗](https://image.novelai.net/docs/doc.json)）与 OpenAI Chat/Completions 兼容协议。
 - 所有请求体大小上限为绘图 `32 MiB`、小说文本 `8 MiB`。
+- **单密钥并发限制与使用规范**：每枚 `skr_` 密钥同一时间仅受理 **1 个**生成请求（涵盖绘图、流式绘图、Vibe 编码、放大、图像工具与小说生成）。上一条请求未结束前，同一密钥的新生成请求**不会排队**，而是立即返回 `HTTP 429`（`Concurrent generation is locked`），不转发、不扣费；订阅、模型列表与标签补全等查询接口不占用生成名额。切勿使用脚本高频循环调用或无人值守自动化批量生成（详见 [自动化规定与 429 说明](/guide/faq#rate-limit)）。
 
 ## 二、鉴权规范
 
@@ -33,14 +34,14 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 | `Authorization` | 必填 | `Bearer skr_...` |
 | `Content-Type` | `POST` 必填 | `application/json`；绘图与图像工具接口另支持 `multipart/form-data` |
 | `Accept` | 可选 | 非流式绘图建议 `application/zip, application/json`；流式 SSE 建议 `text/event-stream` |
-| `Idempotency-Key` | 可选 | 防重复提交编号（仅限字母、数字、`_`、`-`，最长 128 字符）。同一密钥重复提交相同编号将返回 `HTTP 409` |
+| `Idempotency-Key` | 可选 | 防重复提交编号（仅限字母、数字、`_`、`-`，最长 128 字符）。上一条生成请求未结束前优先返回并发 `HTTP 429`；结束后同一密钥重复提交相同编号将返回 `HTTP 409` |
 
 ### 响应头
 
 | 响应头 | 说明 |
 | --- | --- |
 | `X-Request-Id` | 本次请求的唯一追踪 ID；遇到异常排查时可提供给客服 |
-| `Retry-After` | 返回 `HTTP 429` 时附带的建议重试等待秒数（包含上游限流及免费生成高用量软限制 `GENERATION_RATE_LIMITED`，已通过 CORS 暴露） |
+| `Retry-After` | 部分 `HTTP 429` 响应附带的建议重试等待秒数，已通过 CORS 暴露（单密钥并发锁 `Concurrent generation is locked` 不附带此头） |
 
 ## 四、统一错误响应格式
 
@@ -51,7 +52,7 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
   "statusCode": 402,
   "message": "Anlas 不足：超出免费范围（需 5，可用 0）",
   "error": "Anlas 不足：超出免费范围（需 5，可用 0）",
-  "code": "可选错误码（如 KEY_EXPIRED / UPSTREAM_STAMINA_UNAVAILABLE / GENERATION_RATE_LIMITED / NOVELAI_UNAVAILABLE）",
+  "code": "可选错误码（如 KEY_EXPIRED / UPSTREAM_STAMINA_UNAVAILABLE / NOVELAI_UNAVAILABLE）",
   "requestId": "a1b2c3d4e5f6g7h8i9"
 }
 ```
@@ -63,16 +64,22 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```json
 {
   "statusCode": 429,
-  "message": "小说上游限流，请稍后重试",
+  "message": "Concurrent generation is locked",
   "error": {
-    "message": "小说上游限流，请稍后重试",
+    "message": "Concurrent generation is locked",
     "type": "rate_limit_error"
-  },
-  "requestId": "a1b2c3d4e5f6g7h8i9"
+  }
 }
 ```
 
 常见 `error.type` 映射：`401` → `authentication_error`、`403` → `permission_error`、`429` → `rate_limit_error`、其他 `4xx` → `invalid_request_error`、`5xx` → `server_error`。
+
+### 3. 单密钥并发 `HTTP 429` 响应格式
+
+同一密钥已有未完成的生成请求时，新提交会立即返回 `HTTP 429`，不排队、不扣费且不附带 `Retry-After`（响应头仍提供 `X-Request-Id`）：
+
+- **绘图 / 原生小说接口**：`{"statusCode": 429, "message": "Concurrent generation is locked"}`
+- **OpenAI 兼容接口（`/v1/*`、`/oa/v1/*`）**：`{"statusCode": 429, "message": "Concurrent generation is locked", "error": {"message": "Concurrent generation is locked", "type": "rate_limit_error"}}`
 
 ## 五、全部接口速查目录
 
