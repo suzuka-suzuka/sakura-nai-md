@@ -40,7 +40,7 @@ export default defineConfig({
         {
           text: '快速开始与套餐',
           items: [
-            { text: '兑换密钥教程', link: '/guide/redeem' },
+            { text: '兑换密钥与点数充值', link: '/guide/redeem' },
             { text: '套餐权益与计费规则', link: '/guide/plans' },
             { text: '新手常见问答', link: '/guide/faq' },
           ],

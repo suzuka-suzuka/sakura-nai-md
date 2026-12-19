@@ -1,6 +1,6 @@
-# Auto-NovelAI-Refactor（ANR 批量工作台）接入教程
+# Auto-NovelAI-Refactor（ANR 工作台）接入教程
 
-Auto-NovelAI-Refactor（简称 ANR）是开源本地 WebUI（无需显卡），适合需要**批量跑图、通配符抽卡、角色分区、导演工具与本地图库筛选**的进阶用户（需提前安装 Python 3.10+）。
+Auto-NovelAI-Refactor（简称 ANR）是开源本地 WebUI（无需显卡），适合需要**多词条抽卡、通配符抽卡、角色分区、导演工具与本地图库筛选**的进阶用户（需提前安装 Python 3.10+）。
 
 <CopyBox label="GitHub 仓库地址" text="https://github.com/zhulinyv/Auto-NovelAI-Refactor" href="https://github.com/zhulinyv/Auto-NovelAI-Refactor" linkText="⬇️ 访问仓库" buttonText="📋 复制链接" />
 
@@ -23,8 +23,8 @@ Auto-NovelAI-Refactor（简称 ANR）是开源本地 WebUI（无需显卡），�
 
 ::: tip 使用小贴士
 - **网络环境建议**：使用本站服务**最好开启稳定的「魔法 / 梯子（科学上网）」**（并在 ANR 或系统代理中确保生效），否则可能会出现生图慢、超时或无法连接的情况；
-- **并发与防封号提醒**：每枚密钥同一时间仅受理 **1 个**生成请求，并发提交会直接返回 `429 Concurrent generation is locked`（不会排队），请在客户端保持单任务顺序提交；切勿使用自动化脚本循环调用或长时间无人值守批量跑图，以免违反官方条款带来封号风险，详见 [自动化规定与 429 说明](/guide/faq#rate-limit)；
-- 支持流式预览与多任务排队；
+- **并发与使用规范提醒**：每枚密钥同一时间仅受理 **1 个**生成请求，并发提交会直接返回 `429 请等上一次生成结束后再试。`（不会排队），请在客户端保持单任务顺序提交；请正常个人手动使用，勿用于自动化脚本调用、无人值守挂机刷量或转售共享（触发防滥用会返回 `403 USAGE_RESTRICTED`），详见 [使用规范与 403 / 429 说明](/guide/faq#rate-limit)；
+- 支持流式预览与单任务顺序提交；
 - 如使用旧版 V3 模型，已支持勾选 `SMEA` 及 `SMEA DYN`（动态 SMEA 仅支持 V3 且不可使用 DDIM 采样器，文生图、图生图与重绘均可转发，仅文生图按倍率加价；V4.5 / V5 无此项，可正常使用）；
 - 如只需日常轻度画图，推荐直接使用 [星绘网页](/drawing/web)、[絵空 Esora（Win/安卓）](/drawing/esora) 或 [Aaalice 客户端](/drawing/aaalice)。
 :::

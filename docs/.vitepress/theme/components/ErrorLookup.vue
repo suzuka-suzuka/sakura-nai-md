@@ -23,7 +23,7 @@ const categories: { key: CategoryKey; label: string }[] = [
   { key: 'auth', label: '🔑 鉴权与密钥' },
   { key: 'quota', label: '💰 额度与体力' },
   { key: 'params', label: '⚙️ 参数与功能限制' },
-  { key: 'rate', label: '🚦 限流与取消' },
+  { key: 'rate', label: '🚦 限流、防滥用与取消' },
   { key: 'network', label: '🌐 网络与服务异常' },
 ]
 
@@ -44,7 +44,7 @@ const errors: ErrorItem[] = [
     fixes: [
       '先打开密钥兑换页（https://redeem.tenshimomone.com/）将 CDK- 兑换为 skr_ 开头密钥。',
       '客户端输入框只粘贴 skr_ 开头的完整密钥本身，不要加 Bearer。',
-      '忘记保存密钥时，先在兑换页下方「本机已保存的密钥」查看，或切到「找回密钥 / 查余额」凭 CDK- 兑换码 + 找回口令自助取回（如忘记口令再私信客服）。',
+      '忘记保存密钥时，先在兑换页下方「本机已保存的密钥」查看，或切到「找回 / 查余额」凭最初开卡的 CDK- 兑换码 + 找回口令自助取回（如忘记口令再私信客服）。',
     ],
   },
   {
@@ -114,7 +114,7 @@ const errors: ErrorItem[] = [
     fixes: [
       '密钥和套餐本身并未失效！请先在酒馆画图插件中关闭「精准参考（角色参考）」和「Vibe（画风参考）」。',
       '核对出图参数：尺寸保持 832×1216 或 1024×1024、步数 ≤ 28、单次 1 张；「V4.5 无限小图」月卡请使用非 V5 模型（如 V4.5 / V4 / V3，勿选 V5）。',
-      '如需在酒馆使用精准参考或 Vibe，需选用带点数（Anlas）余额的套餐；也可在兑换页「找回密钥 / 查余额」核对当前剩余点数与 V5 体力。',
+      '如需在酒馆使用精准参考或 Vibe，可购买纯点数码（100 点 / 2k 点）在兑换页「点数充值」直接充入原绘图密钥，或选用带点数余额的套餐；也可在「找回 / 查余额」核对当前剩余点数与 V5 体力。',
     ],
   },
   {
@@ -165,7 +165,7 @@ const errors: ErrorItem[] = [
       '使用的是纯点数包（100 点 / 2k 点）且余额已不足本次消耗。',
     ],
     fixes: [
-      '无点版月卡用户：将尺寸调回 832×1216 或 1024×1024、步数 ≤ 28、单次 1 张，并关闭精准参考/超额 Vibe/超规格 V5 Max 增强，避免调用独立放大与去除背景。',
+      '无点版月卡用户：将尺寸调回 832×1216 或 1024×1024、步数 ≤ 28、单次 1 张，并关闭精准参考/超额 Vibe/超规格 V5 Max 增强，避免调用独立放大与去除背景；如需加点可购买 100 点或 2k 点数码在兑换页「点数充值」充入原绘图密钥。',
       '可用本站「交互式精算器」检查具体是哪一项产生了点数消耗。',
     ],
   },
@@ -264,7 +264,7 @@ const errors: ErrorItem[] = [
     samples: ['需要 JSON 或受支持的图片表单', '小说请求需要 JSON', 'HTTP 415'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
-      '自定义脚本调用时未正确设置 Content-Type: application/json（或绘图 multipart/form-data）。',
+      '自定义客户端或 API 调试调用时未正确设置 Content-Type: application/json（或绘图 multipart/form-data）。',
       '小说接口提交了非 JSON 正文。',
     ],
     fixes: [
@@ -287,28 +287,51 @@ const errors: ErrorItem[] = [
     ],
   },
   {
-    id: 'rate-429',
+    id: 'rate-403-abuse',
     category: 'rate',
-    categoryLabel: '限流与取消',
-    status: 'HTTP 429',
-    title: '单密钥并发限制（Concurrent generation is locked）',
-    samples: ['Concurrent generation is locked', '429 Too Many Requests'],
+    categoryLabel: '限流、防滥用与取消',
+    status: 'HTTP 403',
+    title: '触发防滥用限制（USAGE_RESTRICTED）',
+    samples: [
+      'USAGE_RESTRICTED',
+      '检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能暂时受限。',
+      'permission_error',
+    ],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
-      '本站与 NovelAI 官方一样限制并发生成：每枚 skr_ 密钥（绘图与小说均适用）同一时间仅受理 1 个生成请求，上一条未完成时新提交不再排队，直接返回 429 Concurrent generation is locked。',
+      '本站免费生成面向个人正常手动交互式使用，禁止自动化生成、脚本调用、无人值守挂机跑批、刷量及转售等滥用行为。',
+      '当前密钥的免费生成行为触发了本站防滥用机制，接口会直接返回 HTTP 403（错误码 USAGE_RESTRICTED，OpenAI 兼容接口同时含 error.type=permission_error），不附带恢复时间或 Retry-After。',
+      '此限制仅影响免费生成（非 V5 会员免点小图、免费图像工具与小说文本生成）；消耗点数（Anlas）或 V5 体力的生成不受此限制影响。',
+    ],
+    fixes: [
+      '请停止脚本调用、自动化跑批、无人值守挂机、刷量或多人共用等行为，并关闭客户端的自动循环重试功能。',
+      '被拒请求不会转发上游、100% 不扣点数且不扣 V5 体力；停止异常调用后等待免费生成功能恢复即可（扣点或消耗 V5 体力的生成仍可正常使用）。',
+      '正常个人手动使用一般不会触发此限制；如确认为正常使用误触发，可携带报错截图与 X-Request-Id 联系客服核查。',
+    ],
+  },
+  {
+    id: 'rate-429',
+    category: 'rate',
+    categoryLabel: '限流、防滥用与取消',
+    status: 'HTTP 429',
+    title: '单密钥并发限制（请等上一次生成结束后再试。）或上游临时限流',
+    samples: ['请等上一次生成结束后再试。', '429 Too Many Requests', '上游限流，未扣点数', '小说上游限流，请稍后重试', 'Concurrent generation is locked'],
+    chargeNote: '不扣点 / 不扣体力',
+    causes: [
+      '本站与 NovelAI 官方一样限制并发生成：每枚 skr_ 密钥（绘图与小说均适用）同一时间仅受理 1 个生成请求，上一条未完成时新提交不再排队，直接返回 429「请等上一次生成结束后再试。」（不附带 Retry-After）。',
       '常见于短时间连续点击、多个标签页/客户端共用同一密钥同时出图，或上一条已发往上游的绘图刚中途断开/刷新仍在结算期间就立刻重试。',
-      '使用脚本高频调用 API、无人值守批量跑图或客户端开启自动循环重试，不仅极易触发 429，还可能违反 NovelAI 服务条款带来封号风险。',
+      '高峰期若 NovelAI 上游本身临时限流，也可能返回 429（如「上游限流，未扣点数」「小说上游限流，请稍后重试」或上游提示 Concurrent generation is locked）。',
     ],
     fixes: [
       '收到 429 不代表账号被封或密钥失效，且本次失败 100% 不扣点数、不扣 V5 体力（余额、模型列表与标签查询不占用生成名额）。',
-      '请等待上一条生成彻底完成（刚中途断开的绘图任务需多等几秒待结算完成）后再点下一次，不要连点或多端共用同一密钥并发提交。',
-      '停止脚本跑批与自动化批量生成，并关闭客户端的自动循环重试功能。',
+      '请等待上一条生成彻底完成（刚中途断开的绘图任务需多等几秒待结算完成）后再点下一次，避免连点或多端同时提交。',
+      '如提示上游限流或响应附带 Retry-After，请稍等几秒再试，并关闭客户端的自动循环重试功能。',
     ],
   },
   {
     id: 'rate-499',
     category: 'rate',
-    categoryLabel: '限流与取消',
+    categoryLabel: '限流、防滥用与取消',
     status: 'HTTP 499',
     title: '客户端主动断开或请求超时取消',
     samples: ['客户端断开连接，请求已取消', '排队请求已取消', '等待请求已取消', 'AbortError'],
@@ -318,7 +341,7 @@ const errors: ErrorItem[] = [
     ],
     fixes: [
       '在转发给上游前的等待/排队阶段断开连接不会扣除任何点数或体力，并会立即释放密钥并发名额。',
-      '若绘图请求已经发往上游，即使客户端中途断开，服务端仍会等待最终结果结算，结算前该密钥仍处于占用状态（立刻重试会收到 429 Concurrent generation is locked）；小说请求则会随客户端断开而取消。建议在客户端把超时时间设在 60 秒以上。',
+      '若绘图请求已经发往上游，即使客户端中途断开，服务端仍会等待最终结果结算，结算前该密钥仍处于占用状态（立刻重试会收到 429「请等上一次生成结束后再试。」）；小说请求则会随客户端断开而取消。建议在客户端把超时时间设在 60 秒以上。',
     ],
   },
   {
@@ -415,7 +438,7 @@ const filtered = computed(() => {
     <div class="sk-safe-banner">
       <div class="sk-safe-title">🛡️ 扣费安心保障：以下所有失败情况均「100% 不扣点数、不扣 V5 体力」</div>
       <p>
-        包括 <strong>400 参数拒绝</strong>、<strong>401/403 鉴权拒绝</strong>、<strong>402 余额/体力不足</strong>、<strong>409 重复提交</strong>、<strong>429 限流/并发限制</strong>、<strong>502 缺图/断流</strong>、<strong>503 服务繁忙或维护</strong>，以及<strong>排队等待期间主动取消</strong>。系统只有在确认完整生成结果后才会结算。
+        包括 <strong>400 参数拒绝</strong>、<strong>401/403 鉴权与防滥用限制</strong>、<strong>402 余额/体力不足</strong>、<strong>409 重复提交</strong>、<strong>429 并发/限流</strong>、<strong>502 缺图/断流</strong>、<strong>503 服务繁忙或维护</strong>，以及<strong>排队等待期间主动取消</strong>。系统只有在确认完整生成结果后才会结算。
       </p>
     </div>
 
@@ -424,7 +447,7 @@ const filtered = computed(() => {
         v-model="query"
         type="search"
         class="sk-err-search"
-        placeholder="🔎 输入报错关键词或状态码快速过滤，如：402、无有效订阅、429、Vibe、精准参考、KEY_EXPIRED、Failed to fetch..."
+        placeholder="🔎 输入报错关键词或状态码快速过滤，如：402、无有效订阅、403、USAGE_RESTRICTED、429、请等上一次、Vibe、精准参考、KEY_EXPIRED..."
       />
       <div class="sk-err-cats">
         <button
@@ -472,7 +495,7 @@ const filtered = computed(() => {
             <div class="sk-err-sub">解决方法</div>
             <ul>
               <li v-for="f in item.fixes" :key="f">{{ f }}</li>
-              <li v-if="item.id === 'rate-429'">
+              <li v-if="item.id === 'rate-403-abuse' || item.id === 'rate-429'">
                 <a href="https://x.com/novelaiofficial/status/2128920798425444491" target="_blank" rel="noopener noreferrer">NovelAI 官方原推</a>
                 · <a href="/assets/novelai-api-policy.jpg" target="_blank" rel="noopener noreferrer">中文翻译截图（节选）</a>
                 · <a href="https://novelai.net/terms" target="_blank" rel="noopener noreferrer">服务条款 9.1.6 / 9.2</a>

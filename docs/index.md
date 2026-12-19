@@ -12,10 +12,10 @@ features:
     link: /guide/plans
     linkText: 查看套餐权益
   - icon: 🔑
-    title: 兑换密钥与自助找回
-    details: 一步步教你将 CDK- 兑换码换为 skr_ 密钥，设置找回口令、本机防丢留存以及随时自助查余额与到期时间。
+    title: 兑换密钥、点数充值与找回
+    details: 一步步教你将 CDK- 兑换码换为 skr_ 密钥、使用纯点数码给已有绘图密钥充值，以及凭口令自助找回与查余额。
     link: /guide/redeem
-    linkText: 查看兑换教程
+    linkText: 查看兑换与充值教程
   - icon: 🎨
     title: 绘图接入（网页 / 客户端 / 酒馆）
     details: 覆盖星绘在线网页、絵空 Esora（Win/安卓）、Aaalice、Auto-NovelAI-Refactor 及酒馆 SillyTavern（柏宝绘 / 小白X / 智绘姬）完整教程。
@@ -33,7 +33,7 @@ features:
     linkText: 打开功能与精算器
   - icon: 🔧
     title: 分类报错排障中心
-    details: 按鉴权、额度体力、参数限制、限流取消、网络异常 5 大类整理常见报错，支持关键词与 HTTP 状态码秒查。
+    details: 按鉴权、额度体力、参数限制、限流防滥用、网络异常 5 大类整理常见报错，支持关键词与 HTTP 状态码秒查。
     link: /errors/
     linkText: 立即排障自查
   - icon: ⚡
