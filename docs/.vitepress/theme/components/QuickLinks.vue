@@ -43,23 +43,25 @@ async function copy(text: string) {
           <div>
             <div class="sk-step-kicker">第二步（按需选 1 种）· 拿到 skr_ 密钥后直接接入</div>
             <p>
-              <strong>最省心免安装：</strong>直接打开星绘网页粘贴 <code>skr_</code> 密钥开画；使用桌面客户端、酒馆配图或小说月卡，直接点下方对应工具跳转教程（绘图与小说密钥不可混用）。
+              <strong>最省心免安装：</strong>直接打开星绘<strong>画图 / 写作网页</strong>粘贴 <code>skr_</code> 密钥开用；使用桌面客户端、酒馆配图或酒馆小说，直接点下方对应工具跳转教程（绘图与小说密钥不可混用）。
             </p>
           </div>
           <div class="sk-step-actions">
-            <a href="https://nai.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-green">🎨 打开网页直接画图 ↗</a>
-            <a href="/drawing/web" class="sk-pill">🌐 网页教程</a>
+            <a href="https://nai.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-green">🎨 打开网页画图 ↗</a>
+            <a href="https://writer.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill sk-pill-green">✍️ 打开网页写小说 ↗</a>
+            <a href="/drawing/web" class="sk-pill">🌐 画图网页教程</a>
+            <a href="/novel/web" class="sk-pill">📖 写作网页教程</a>
             <a href="/drawing/esora" class="sk-pill">✨ Esora 客户端 (Win/安卓)</a>
             <a href="/drawing/aaalice" class="sk-pill">💻 Aaalice 客户端</a>
             <a href="/drawing/anr" class="sk-pill">🧰 ANR 批量工作台</a>
             <a href="/drawing/sillytavern" class="sk-pill">🍺 酒馆配图</a>
-            <a href="/novel/" class="sk-pill">📖 小说接入</a>
+            <a href="/novel/" class="sk-pill">📚 小说全部接入</a>
             <a href="/drawing/other" class="sk-pill">🔌 其他客户端</a>
           </div>
         </div>
       </div>
       <div class="sk-net-notice">
-        <span>🌐 <strong>网络环境建议：</strong>使用本站服务（兑换页、画图网页、客户端及酒馆/小说接口）<strong>最好配备并开启稳定的「魔法 / 梯子（科学上网）」</strong>，否则可能会出现生图慢、连接超时或无法连接的情况。</span>
+        <span>🌐 <strong>网络环境建议：</strong>使用本站服务（兑换页、画图/写作网页、客户端及酒馆/小说接口）<strong>最好配备并开启稳定的「魔法 / 梯子（科学上网）」</strong>，否则可能会出现生图慢、连接超时或无法连接的情况。</span>
       </div>
     </div>
 
@@ -78,13 +80,13 @@ async function copy(text: string) {
 
       <div class="sk-quick-card">
         <div class="sk-quick-top">
-          <span>② 网页在线画图</span>
+          <span>② 网页在线使用</span>
           <span class="sk-badge sk-badge-green">免安装即用</span>
         </div>
-        <div class="sk-quick-val">https://nai.tenshimomone.com/</div>
+        <div class="sk-quick-val">画图：nai.tenshimomone.com<br />写作：writer.tenshimomone.com</div>
         <div class="sk-quick-btns">
-          <a href="https://nai.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill">↗ 打开画图网页</a>
-          <button type="button" class="sk-pill" @click="copy('https://nai.tenshimomone.com/')">📋 复制</button>
+          <a href="https://nai.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill">🎨 画图网页 ↗</a>
+          <a href="https://writer.tenshimomone.com/" target="_blank" rel="noopener" class="sk-pill">✍️ 写作网页 ↗</a>
         </div>
       </div>
 

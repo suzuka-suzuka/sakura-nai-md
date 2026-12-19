@@ -31,6 +31,7 @@ export default defineConfig({
         items: [
           { text: '🔑 密钥兑换页', link: 'https://redeem.tenshimomone.com/' },
           { text: '🎨 星绘在线画图', link: 'https://nai.tenshimomone.com/' },
+          { text: '✍️ 星绘在线写作', link: 'https://writer.tenshimomone.com/' },
           { text: '📋 套餐权益一览', link: '/guide/plans' },
         ],
       },
@@ -73,7 +74,8 @@ export default defineConfig({
         {
           text: '小说接入教程',
           items: [
-            { text: '小说月卡说明与规则', link: '/novel/' },
+            { text: '小说月卡说明与选型', link: '/novel/' },
+            { text: '星绘在线写作网页（最推荐）', link: '/novel/web' },
             { text: '酒馆与 OpenAI 兼容端接入', link: '/novel/sillytavern' },
             { text: '原生写作客户端接入', link: '/novel/native' },
           ],

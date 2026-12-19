@@ -23,7 +23,7 @@ features:
     linkText: 查看绘图接入
   - icon: 📖
     title: 小说月卡与写作接入
-    details: 30 天无限次数独立小说密钥，支持酒馆等 OpenAI 兼容客户端（/v1）及原生写作接口，不消耗点数与 V5 体力。
+    details: 30 天无限次数独立小说密钥，配套免安装中文写作网页（Sakura Writer），同时支持酒馆等 OpenAI 兼容端（/v1）及原生写作接口，不消耗点数与 V5 体力。
     link: /novel/
     linkText: 查看小说接入
   - icon: 🧮

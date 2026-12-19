@@ -7,7 +7,7 @@
 :::
 
 ::: warning 🌐 网络环境建议（强烈建议开梯子）
-使用本站服务（包括打开兑换页、在线画图网页以及各客户端/酒馆/小说接口）**最好具备并开启稳定的「魔法 / 梯子（科学上网）」**，否则可能会出现网页打不开、生图慢或无法连接的情况。
+使用本站服务（包括打开兑换页、在线画图/写作网页以及各客户端/酒馆/小说接口）**最好具备并开启稳定的「魔法 / 梯子（科学上网）」**，否则可能会出现网页打不开、生图慢或无法连接的情况。
 :::
 
 ## 一、兑换新密钥（首次使用必做）
@@ -39,7 +39,7 @@
 
 ::: warning 填写与保管提醒
 - 在任何工具的 Key / Token 输入框中，**只粘贴 `skr_` 开头的密钥本身，切勿手动添加 `Bearer ` 前缀**。
-- **绘图密钥与小说密钥独立鉴权，不能互用**（例如不能把绘图 `skr_` 填进酒馆主聊天模型，也不能把小说 `skr_` 填进画图网页）。
+- **绘图密钥与小说密钥独立鉴权，不能互用**（例如不能把绘图 `skr_` 填进写作网页或酒馆主聊天模型，也不能把小说 `skr_` 填进画图网页）。
 - 请妥善保管你的 `skr_` 密钥、`CDK-` 兑换码与找回口令，仅限个人正常使用，不要发到公开群聊、外泄或转售。
 :::
 
@@ -47,5 +47,6 @@
 
 <CopyBox label="密钥兑换页（开卡 / 充值 / 找回）" text="https://redeem.tenshimomone.com/" href="https://redeem.tenshimomone.com/" linkText="↗ 打开兑换页" buttonText="📋 复制" />
 <CopyBox label="星绘在线画图网页（免安装即用）" text="https://nai.tenshimomone.com/" href="https://nai.tenshimomone.com/" linkText="↗ 打开画图网页" buttonText="📋 复制" />
+<CopyBox label="星绘在线写作网页（Sakura Writer · 免安装即用）" text="https://writer.tenshimomone.com/" href="https://writer.tenshimomone.com/" linkText="↗ 打开写作网页" buttonText="📋 复制" />
 <CopyBox label="第三方客户端接口地址（绘图 / 原生小说）" text="https://relay.tenshimomone.com/" buttonText="📋 复制根地址" />
 <CopyBox label="小说 OpenAI 兼容接口地址（酒馆等）" text="https://relay.tenshimomone.com/v1" buttonText="📋 复制 /v1 地址" />

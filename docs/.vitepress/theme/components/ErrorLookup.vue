@@ -73,7 +73,7 @@ const errors: ErrorItem[] = [
     samples: ['此接口需要小说专用密钥', '此接口需要绘图密钥', '酒馆聊天报模型错误'],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
-      '把绘图 skr_ 密钥填进了酒馆的主聊天模型或小说接口（/v1/*、/ai/generate）。',
+      '把绘图 skr_ 密钥填进了 Sakura Writer 写作网页、酒馆的主聊天模型或小说接口（/v1/*、/oa/v1/*、/ai/generate）。',
       '把小说月卡 skr_ 密钥填进了画图网页或绘图客户端。',
     ],
     fixes: [
@@ -94,7 +94,7 @@ const errors: ErrorItem[] = [
       '接口 HTTP 方法填错（如将 POST 生成接口误用 GET 调用，或接口路径拼错）。',
     ],
     fixes: [
-      '网页端推荐使用官方配套的星绘画图网页（https://nai.tenshimomone.com/）。',
+      '网页端推荐使用官方配套的星绘画图网页（https://nai.tenshimomone.com/）与星绘在线写作网页（https://writer.tenshimomone.com/）。',
       '核对客户端 Base URL 是否填为 https://relay.tenshimomone.com/（小说 OpenAI 兼容端填 /v1）。',
     ],
   },
@@ -408,7 +408,7 @@ const errors: ErrorItem[] = [
     fixes: [
       '使用本站服务强烈建议开启稳定的「魔法 / 梯子（科学上网）」，如已开启仍生图慢或连不上，请更换更稳定的节点后重试。',
       '桌面或手机客户端用户，请确认已开启系统代理或在客户端内手动配置代理。',
-      '核对接口地址是否为 https://relay.tenshimomone.com/（不要写成 nai.tenshimomone.com 或 redeem.tenshimomone.com）。',
+      '核对接口地址是否为 https://relay.tenshimomone.com/（不要写成 nai.tenshimomone.com、writer.tenshimomone.com 或 redeem.tenshimomone.com）。',
     ],
   },
 ]
