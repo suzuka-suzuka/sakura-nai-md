@@ -83,14 +83,14 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 ### 4. 防滥用限制 `HTTP 403`（`USAGE_RESTRICTED`）响应格式
 
-当免费生成请求触发本站防滥用机制时，接口会立即返回 `HTTP 403` 与错误码 `USAGE_RESTRICTED`，不转发上游、不扣点、不扣 V5 体力，且响应不包含具体次数、恢复时间或 `Retry-After`（响应头仍提供 `X-Request-Id`；消耗点数或 V5 体力的请求不受此限制影响）：
+当免费生成请求触发本站防滥用机制时，接口会立即返回 `HTTP 403` 与错误码 `USAGE_RESTRICTED`，不转发上游、不扣点、不扣 V5 体力，且响应不包含具体次数或 `Retry-After`（响应头仍提供 `X-Request-Id`；消耗点数或 V5 体力的请求不受此限制影响）：
 
 - **绘图 / 原生小说接口**：
   ```json
   {
     "statusCode": 403,
-    "message": "检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能暂时受限。",
-    "error": "检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能暂时受限。",
+    "message": "检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能已封禁。",
+    "error": "检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能已封禁。",
     "code": "USAGE_RESTRICTED",
     "requestId": "a1b2c3d4e5f6g7h8i9"
   }
@@ -99,9 +99,9 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
   ```json
   {
     "statusCode": 403,
-    "message": "检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能暂时受限。",
+    "message": "检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能已封禁。",
     "error": {
-      "message": "检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能暂时受限。",
+      "message": "检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能已封禁。",
       "type": "permission_error",
       "code": "USAGE_RESTRICTED"
     },
