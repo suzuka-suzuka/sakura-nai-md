@@ -90,6 +90,6 @@ curl -sS -X POST https://relay.tenshimomone.com/ai/generate \
 3. **支持 `Idempotency-Key`**：可选请求头，避免超时重发产生重复请求。
 4. **错误状态码**：
    - `400`：模型名称无效、参数错误或上下文长度超出模型限制；
-   - `403`：密钥过期（`KEY_EXPIRED`）、误用了绘图密钥，或触发防滥用限制（`USAGE_RESTRICTED`：「检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能已封禁。」，OpenAI 兼容接口同时返回 `error.type: "permission_error"`，响应不含 `Retry-After`）；
+   - `403`：密钥过期（`KEY_EXPIRED`）、误用了绘图密钥，或触发防滥用限制（`USAGE_RESTRICTED`，首次触发时免费生成功能暂时受限，恢复后再次触发将被封禁，OpenAI 兼容接口同时返回 `error.type: "permission_error"`，响应不含 `Retry-After`）；
    - `429`：本地单密钥并发触发时提示 `请等上一次生成结束后再试。`（并发提交不再排队直接拒绝且不附带 `Retry-After`），上游临时限流时提示 `小说上游限流，请稍后重试`，均不代表封号、不计费。请等待当前生成完成后再提交并关闭自动重试。[查看使用规范与 403 / 429 说明](/guide/faq#rate-limit)
    - `502` / `503`：NovelAI 官方服务维护或故障（`NOVELAI_UNAVAILABLE`）、服务暂时异常或当前模型暂不可用，请稍后重试。

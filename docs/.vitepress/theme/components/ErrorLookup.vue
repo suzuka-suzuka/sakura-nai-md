@@ -294,13 +294,14 @@ const errors: ErrorItem[] = [
     title: '触发防滥用限制（USAGE_RESTRICTED）',
     samples: [
       'USAGE_RESTRICTED',
+      '检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能暂时受限。',
       '检测到疑似脚本调用或自动化滥用行为，已触发防滥用机制，当前密钥的免费生成功能已封禁。',
       'permission_error',
     ],
     chargeNote: '不扣点 / 不扣体力',
     causes: [
       '本站免费生成面向个人正常手动交互式使用，禁止自动化生成、脚本调用、无人值守挂机跑批、刷量及转售等滥用行为。',
-      '当前密钥的免费生成行为触发了本站防滥用机制，接口会直接返回 HTTP 403（错误码 USAGE_RESTRICTED，OpenAI 兼容接口同时含 error.type=permission_error），不附带 Retry-After。',
+      '首次触发时免费生成功能暂时受限，恢复后再次触发将被封禁。两种情况均返回 HTTP 403（错误码 USAGE_RESTRICTED，OpenAI 兼容接口同时含 error.type=permission_error），不附带 Retry-After。',
       '此限制仅影响免费生成（非 V5 会员免点小图、免费图像工具与小说文本生成）；消耗点数（Anlas）或 V5 体力的生成不受此限制影响。',
     ],
     fixes: [

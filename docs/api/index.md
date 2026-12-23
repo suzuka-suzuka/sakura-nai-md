@@ -83,7 +83,7 @@ Authorization: Bearer skr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 ### 4. 防滥用限制 `HTTP 403`（`USAGE_RESTRICTED`）响应格式
 
-当免费生成请求触发本站防滥用机制时，接口会立即返回 `HTTP 403` 与错误码 `USAGE_RESTRICTED`，不转发上游、不扣点、不扣 V5 体力，且响应不包含具体次数或 `Retry-After`（响应头仍提供 `X-Request-Id`；消耗点数或 V5 体力的请求不受此限制影响）：
+同一密钥首次触发时提示“当前密钥的免费生成功能暂时受限”，恢复后再次触发时提示“当前密钥的免费生成功能已封禁”。以下示例为封禁时的响应。两种情况均立即返回 `HTTP 403` 与错误码 `USAGE_RESTRICTED`，不转发上游、不扣点、不扣 V5 体力，且响应不包含具体次数或 `Retry-After`（响应头仍提供 `X-Request-Id`；消耗点数或 V5 体力的请求不受此限制影响）：
 
 - **绘图 / 原生小说接口**：
   ```json
